@@ -31,160 +31,40 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 45%), var(--bg);
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 45%), var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 24px 16px 116px;
     }
 
-    .app-shell {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-    }
-
     .container {
-      flex: 1;
-      min-width: 0;
-      max-width: 820px;
-    }
-
-    .side-calendar-panel {
-      width: 310px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: sticky;
-      top: 24px;
-    }
-
-    .side-calendar-panel.hidden-panel {
-      display: none;
-    }
-
-    .cal-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cal-month-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-transform: capitalize;
-    }
-
-    .cal-nav-btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    .cal-nav-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      box-shadow: none;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      text-align: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .full-month-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-
-    .month-day-btn {
-      aspect-ratio: 1 / 1;
-      padding: 0;
-      border-radius: 8px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid transparent;
-      font-size: 0.78rem;
-      font-weight: 700;
-      box-shadow: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .month-day-btn.muted-day {
-      background: rgba(15, 23, 42, 0.45);
-      color: var(--muted);
-      opacity: 0.55;
-    }
-
-    .month-day-btn.today-day {
-      background: var(--accent);
-      color: #082f49;
-    }
-
-    .month-day-btn.selected-day {
-      border-color: var(--green);
-      box-shadow: inset 0 0 0 1px var(--green);
-    }
-
-    .date-bottom-left {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      align-self: flex-start;
-      width: 100%;
-    }
-
-    .date-bottom-left .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .date-bottom-left .value {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--text);
+      max-width: 960px;
+      margin: 0 auto;
     }
 
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: stretch;
       gap: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       margin-bottom: 20px;
     }
 
+    .brand {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .brand h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -193,45 +73,178 @@
     .brand p {
       color: var(--muted);
       font-size: 0.9rem;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .save-hint {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 10px;
+      align-self: flex-start;
       font-size: 0.78rem;
       color: #7dd3fc;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+    }
+
+    .header-right-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 12px;
     }
 
     .stats-bar {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 132px;
     }
 
     .stat-pill {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
-      min-width: 112px;
+      padding: 8px 12px;
     }
 
     .stat-pill .label {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .stat-pill .value {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      margin-top: 2px;
+      margin-top: 1px;
+    }
+
+    /* Nouveau mini-calendrier moderne intégré tout à droite du header */
+    .header-cal-box {
+      width: 248px;
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.55));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-cal-box.hidden-panel {
+      display: none;
+    }
+
+    .hcal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hcal-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      color: var(--text);
+    }
+
+    .hcal-nav {
+      display: flex;
+      gap: 4px;
+    }
+
+    .hcal-nav-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .hcal-nav-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .hcal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hcal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .hcal-day {
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border-radius: 6px;
+      background: rgba(39, 53, 73, 0.75);
+      color: var(--text);
+      border: 1px solid transparent;
+      font-size: 0.68rem;
+      font-weight: 700;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hcal-day.muted-day {
+      background: rgba(15, 23, 42, 0.35);
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    .hcal-day.today-day {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .hcal-day.selected-day {
+      border-color: var(--green);
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+
+    .hcal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+    }
+
+    .hcal-footer .lbl {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.62rem;
+    }
+
+    .hcal-footer .val {
+      font-weight: 700;
+      color: #7dd3fc;
+      font-size: 0.74rem;
     }
 
     .nav-tabs {
@@ -801,29 +814,39 @@
       transform: translate(-50%, 0);
     }
 
-    @media (max-width: 960px) {
-      .app-shell {
+    @media (max-width: 760px) {
+      .header-right-cluster {
+        width: 100%;
         flex-direction: column;
       }
 
-      .container,
-      .side-calendar-panel {
-        max-width: 100%;
+      .stats-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .stat-pill {
+        flex: 1;
+        min-width: 96px;
+      }
+
+      .header-cal-box {
         width: 100%;
-        position: static;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="container">
-      <header>
-        <div class="brand">
-          <h1>🛡️ QuotaGuard</h1>
-          <p id="headerSubtitle">Plafonds quotidiens personnalisables — réinitialisation automatique tous les jours à minuit.</p>
-          <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
-        </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🛡️ QuotaGuard</h1>
+        <p id="headerSubtitle">Plafonds quotidiens personnalisables — réinitialisation automatique tous les jours à minuit.</p>
+        <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
+      </div>
+
+      <div class="header-right-cluster">
         <div class="stats-bar">
           <div class="stat-pill">
             <div class="label">Score</div>
@@ -838,183 +861,184 @@
             <div class="value" id="okQuotasValue">0/0</div>
           </div>
         </div>
-      </header>
 
-      <div id="homePage">
-        <div class="nav-tabs">
-          <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
-          <button class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">🗂️ Historique (<span id="historyCount">0</span>)</button>
-        </div>
-
-        <div id="todayView">
-          <div class="toolbar">
-            <div class="toolbar-group">
-              <button class="btn-ghost" id="exportJsonBtn" onclick="exportBackup()">⬇️ Exporter</button>
-              <button class="btn-ghost" id="importJsonBtn" onclick="triggerImportBackup()">⬆️ Importer</button>
-              <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="handleImportFile(event)" />
+        <!-- Mini-calendrier moderne tout à droite dans le header -->
+        <div class="header-cal-box" id="headerCalendarBox" aria-label="Calendrier rapide">
+          <div class="hcal-top">
+            <span class="hcal-title" id="calMonthTitle">Mois</span>
+            <div class="hcal-nav">
+              <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(-1)" title="Mois précédent">‹</button>
+              <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(0)" title="Aujourd'hui">•</button>
+              <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(1)" title="Mois suivant">›</button>
             </div>
           </div>
 
-          <section class="form-card" id="createFormCard">
-            <strong>Créer une nouvelle limite quotidienne</strong>
-            <div class="form-grid">
-              <label>
-                Icône
-                <input type="text" id="qIcon" value="🍔" maxlength="4" />
-              </label>
-              <label>
-                Nom (ex. Hamburgers)
-                <input type="text" id="qName" placeholder="Ex. Hamburgers" required />
-              </label>
-              <label>
-                Limite max / jour
-                <input type="number" id="qLimit" value="2" min="1" max="999" />
-              </label>
-              <label>
-                Unité
-                <input type="text" id="qUnit" value="fois" placeholder="fois, min, €..." />
-              </label>
-              <label>
-                Mode
-                <select id="qMode">
-                  <option value="cool">Cool (-5 pts au dépassement)</option>
-                  <option value="strict">Strict (-15 pts + dette lendemain)</option>
-                </select>
-              </label>
-            </div>
-            <div style="margin-top: 14px; display: flex; gap: 10px;">
-              <button class="btn-primary" id="saveQuotaBtn">Ajouter la limite</button>
-              <button class="btn-secondary" id="cancelFormBtn">Annuler</button>
-            </div>
-          </section>
-
-          <main class="quotas-list" id="quotasContainer"></main>
-        </div>
-
-        <section class="history-section" id="historyView">
-          <div class="history-controls">
-            <div class="search-row">
-              <input
-                type="search"
-                id="historySearchInput"
-                class="search-input"
-                placeholder="🔍 Rechercher une limite, une date (ex. Hamburgers, 14/12/2026, décembre)..."
-                oninput="updateHistoryFilters(this.value)"
-              />
-              <button class="btn-danger-ghost" id="clearHistoryFiltersBtn" onclick="clearHistoryFilters()">Effacer</button>
-            </div>
-            <div class="filter-chips">
-              <button class="chip-btn active" id="filterAllBtn" onclick="setHistoryFilter('all')">Tous les jours</button>
-              <button class="chip-btn" id="filterExceededBtn" onclick="setHistoryFilter('exceeded')">Avec dépassement</button>
-              <button class="chip-btn" id="filterCleanBtn" onclick="setHistoryFilter('clean')">Sans dépassement</button>
-            </div>
-            <div class="history-meta">
-              <span id="historyResultSummary">0 journée affichée</span>
-            </div>
+          <div class="hcal-weekdays">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
           </div>
-          <div class="history-results" id="historyResultsContainer"></div>
-        </section>
 
-        <section class="log-box">
-          <h2>Journal récent</h2>
-          <ul class="log-list" id="logList"></ul>
-        </section>
+          <div class="hcal-grid" id="fullMonthGrid"></div>
+
+          <div class="hcal-footer">
+            <span class="lbl">Date</span>
+            <span class="val" id="dateValue">--/--/----</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="homePage">
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
+        <button class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">🗂️ Historique (<span id="historyCount">0</span>)</button>
       </div>
 
-      <section class="page-card" id="profilePage" style="display: none;">
-        <h2>👤 Profil</h2>
-        <p class="desc">Personnalise ton identité sur QuotaGuard et retrouve un aperçu de ta progression.</p>
-
-        <div class="profile-summary-grid">
-          <div class="profile-box">
-            <div class="k">Pseudo</div>
-            <div class="v" id="profileDisplayName">Morgan</div>
-          </div>
-          <div class="profile-box">
-            <div class="k">Rang actuel</div>
-            <div class="v" id="profileRankValue">Argent</div>
-          </div>
-          <div class="profile-box">
-            <div class="k">Score</div>
-            <div class="v" id="profileScoreValue">100</div>
-          </div>
-          <div class="profile-box">
-            <div class="k">Limites suivies</div>
-            <div class="v" id="profileQuotasCount">0</div>
+      <div id="todayView">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="btn-ghost" id="exportJsonBtn" onclick="exportBackup()">⬇️ Exporter</button>
+            <button class="btn-ghost" id="importJsonBtn" onclick="triggerImportBackup()">⬆️ Importer</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="handleImportFile(event)" />
           </div>
         </div>
 
-        <div class="form-grid">
-          <label>
-            Nom / Pseudo
-            <input type="text" id="profileNameInput" placeholder="Ex. Morgan" maxlength="30" />
-          </label>
-          <label>
-            Statut / Objectif court
-            <input type="text" id="profileBioInput" placeholder="Ex. Garder le cap cette semaine" maxlength="80" />
-          </label>
-        </div>
+        <section class="form-card" id="createFormCard">
+          <strong>Créer une nouvelle limite quotidienne</strong>
+          <div class="form-grid">
+            <label>
+              Icône
+              <input type="text" id="qIcon" value="🍔" maxlength="4" />
+            </label>
+            <label>
+              Nom (ex. Hamburgers)
+              <input type="text" id="qName" placeholder="Ex. Hamburgers" required />
+            </label>
+            <label>
+              Limite max / jour
+              <input type="number" id="qLimit" value="2" min="1" max="999" />
+            </label>
+            <label>
+              Unité
+              <input type="text" id="qUnit" value="fois" placeholder="fois, min, €..." />
+            </label>
+            <label>
+              Mode
+              <select id="qMode">
+                <option value="cool">Cool (-5 pts au dépassement)</option>
+                <option value="strict">Strict (-15 pts + dette lendemain)</option>
+              </select>
+            </label>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px;">
+            <button class="btn-primary" id="saveQuotaBtn">Ajouter la limite</button>
+            <button class="btn-secondary" id="cancelFormBtn">Annuler</button>
+          </div>
+        </section>
 
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn-primary" onclick="saveProfile()">Enregistrer le profil</button>
-          <button class="btn-secondary" onclick="switchBottomPage('home')">Retour à l'accueil</button>
+        <main class="quotas-list" id="quotasContainer"></main>
+      </div>
+
+      <section class="history-section" id="historyView">
+        <div class="history-controls">
+          <div class="search-row">
+            <input
+              type="search"
+              id="historySearchInput"
+              class="search-input"
+              placeholder="🔍 Rechercher une limite, une date (ex. Hamburgers, 14/12/2026, décembre)..."
+              oninput="updateHistoryFilters(this.value)"
+            />
+            <button class="btn-danger-ghost" id="clearHistoryFiltersBtn" onclick="clearHistoryFilters()">Effacer</button>
+          </div>
+          <div class="filter-chips">
+            <button class="chip-btn active" id="filterAllBtn" onclick="setHistoryFilter('all')">Tous les jours</button>
+            <button class="chip-btn" id="filterExceededBtn" onclick="setHistoryFilter('exceeded')">Avec dépassement</button>
+            <button class="chip-btn" id="filterCleanBtn" onclick="setHistoryFilter('clean')">Sans dépassement</button>
+          </div>
+          <div class="history-meta">
+            <span id="historyResultSummary">0 journée affichée</span>
+          </div>
         </div>
+        <div class="history-results" id="historyResultsContainer"></div>
       </section>
 
-      <section class="page-card" id="settingsPage" style="display: none;">
-        <h2>⚙️ Paramètres</h2>
-        <p class="desc">Ajuste le comportement de l'application et la gestion de tes données locales.</p>
-
-        <div class="setting-row">
-          <div>
-            <strong>Confirmation avant chaque +1</strong>
-            <span>Demande une confirmation avant d'incrémenter une limite (recommandé pour éviter les clics accidentels).</span>
-          </div>
-          <button class="btn-ghost" id="toggleConfirmBtn" onclick="toggleConfirmSetting()">Activée</button>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Panneau calendrier mensuel</strong>
-            <span>Affiche ou masque le calendrier mensuel à côté de la page principale.</span>
-          </div>
-          <button class="btn-ghost" id="toggleCalendarBtn" onclick="toggleCalendarSetting()">Visible</button>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Sauvegarde & réinitialisation</strong>
-            <span>Exporte tes données en JSON ou efface la sauvegarde locale pour repartir de zéro.</span>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn-ghost" onclick="exportBackup()">⬇️ Exporter</button>
-            <button class="btn-danger-ghost" onclick="resetAllLocalData()">Réinitialiser tout</button>
-          </div>
-        </div>
+      <section class="log-box">
+        <h2>Journal récent</h2>
+        <ul class="log-list" id="logList"></ul>
       </section>
     </div>
 
-    <aside class="side-calendar-panel" id="sideCalendarPanel" aria-label="Calendrier mensuel">
-      <div class="cal-top-bar">
-        <span class="cal-month-title" id="calMonthTitle">Mois</span>
-        <div class="cal-nav-btns">
-          <button class="cal-nav-btn" onclick="changeCalendarMonth(-1)" title="Mois précédent">‹</button>
-          <button class="cal-nav-btn" onclick="changeCalendarMonth(0)" title="Aujourd'hui">•</button>
-          <button class="cal-nav-btn" onclick="changeCalendarMonth(1)" title="Mois suivant">›</button>
+    <section class="page-card" id="profilePage" style="display: none;">
+      <h2>👤 Profil</h2>
+      <p class="desc">Personnalise ton identité sur QuotaGuard et retrouve un aperçu de ta progression.</p>
+
+      <div class="profile-summary-grid">
+        <div class="profile-box">
+          <div class="k">Pseudo</div>
+          <div class="v" id="profileDisplayName">Morgan</div>
+        </div>
+        <div class="profile-box">
+          <div class="k">Rang actuel</div>
+          <div class="v" id="profileRankValue">Argent</div>
+        </div>
+        <div class="profile-box">
+          <div class="k">Score</div>
+          <div class="v" id="profileScoreValue">100</div>
+        </div>
+        <div class="profile-box">
+          <div class="k">Limites suivies</div>
+          <div class="v" id="profileQuotasCount">0</div>
         </div>
       </div>
 
-      <div class="cal-weekdays">
-        <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+      <div class="form-grid">
+        <label>
+          Nom / Pseudo
+          <input type="text" id="profileNameInput" placeholder="Ex. Morgan" maxlength="30" />
+        </label>
+        <label>
+          Statut / Objectif court
+          <input type="text" id="profileBioInput" placeholder="Ex. Garder le cap cette semaine" maxlength="80" />
+        </label>
       </div>
 
-      <div class="full-month-grid" id="fullMonthGrid"></div>
-
-      <div class="date-bottom-left">
-        <div class="label">Date sélectionnée / active</div>
-        <div class="value" id="dateValue">--/--/----</div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="saveProfile()">Enregistrer le profil</button>
+        <button class="btn-secondary" onclick="switchBottomPage('home')">Retour à l'accueil</button>
       </div>
-    </aside>
+    </section>
+
+    <section class="page-card" id="settingsPage" style="display: none;">
+      <h2>⚙️ Paramètres</h2>
+      <p class="desc">Ajuste le comportement de l'application et la gestion de tes données locales.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Confirmation avant chaque +1</strong>
+          <span>Demande une confirmation avant d'incrémenter une limite (recommandé pour éviter les clics accidentels).</span>
+        </div>
+        <button class="btn-ghost" id="toggleConfirmBtn" onclick="toggleConfirmSetting()">Activée</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Mini-calendrier dans l'en-tête</strong>
+          <span>Affiche ou masque la boîte calendrier tout à droite de l'en-tête.</span>
+        </div>
+        <button class="btn-ghost" id="toggleCalendarBtn" onclick="toggleCalendarSetting()">Visible</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Sauvegarde & réinitialisation</strong>
+          <span>Exporte tes données en JSON ou efface la sauvegarde locale pour repartir de zéro.</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-ghost" onclick="exportBackup()">⬇️ Exporter</button>
+          <button class="btn-danger-ghost" onclick="resetAllLocalData()">Réinitialiser tout</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <button class="fab-add" id="toggleFormBtn" aria-label="Nouvelle limite" title="Nouvelle limite">+</button>
@@ -1217,9 +1241,9 @@
         subtitleEl.textContent = "Plafonds quotidiens personnalisables — réinitialisation automatique tous les jours à minuit.";
       }
 
-      const calPanel = document.getElementById("sideCalendarPanel");
-      if (calPanel) {
-        calPanel.classList.toggle("hidden-panel", !state.settings.showCalendar);
+      const calBox = document.getElementById("headerCalendarBox");
+      if (calBox) {
+        calBox.classList.toggle("hidden-panel", !state.settings.showCalendar);
       }
 
       document.getElementById("toggleConfirmBtn").textContent = state.settings.confirmAdd ? "Activée" : "Désactivée";
@@ -1294,6 +1318,7 @@
       state.selectedDateKey = dateKey;
       saveState();
       renderMonthCalendar();
+      showToast(`Date sélectionnée : ${formatDateShort(dateKey)}`);
     }
 
     function renderMonthCalendar() {
@@ -1304,7 +1329,7 @@
       const year = state.viewYear;
       const month = state.viewMonth;
       const firstOfMonth = new Date(year, month, 1);
-      titleEl.textContent = firstOfMonth.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+      titleEl.textContent = firstOfMonth.toLocaleDateString("fr-FR", { month: "short", year: "numeric" });
 
       const startWeekday = (firstOfMonth.getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1318,7 +1343,7 @@
         const dayNum = prevMonthDays - i;
         const dt = new Date(year, month - 1, dayNum);
         const key = getTodayKey(dt);
-        cells.push(`<button type="button" class="month-day-btn muted-day" onclick="selectCalendarDay('${key}')">${dayNum}</button>`);
+        cells.push(`<button type="button" class="hcal-day muted-day" onclick="selectCalendarDay('${key}')">${dayNum}</button>`);
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -1327,7 +1352,7 @@
         const isToday = key === todayKey;
         const isSelected = key === selectedKey;
         cells.push(`
-          <button type="button" class="month-day-btn ${isToday ? "today-day" : ""} ${isSelected ? "selected-day" : ""}" onclick="selectCalendarDay('${key}')">
+          <button type="button" class="hcal-day ${isToday ? "today-day" : ""} ${isSelected ? "selected-day" : ""}" onclick="selectCalendarDay('${key}')">
             <span>${d}</span>
           </button>
         `);
@@ -1337,7 +1362,7 @@
       while (cells.length < 42) {
         const dt = new Date(year, month + 1, nextDay++);
         const key = getTodayKey(dt);
-        cells.push(`<button type="button" class="month-day-btn muted-day" onclick="selectCalendarDay('${key}')">${dt.getDate()}</button>`);
+        cells.push(`<button type="button" class="hcal-day muted-day" onclick="selectCalendarDay('${key}')">${dt.getDate()}</button>`);
       }
 
       grid.innerHTML = cells.join("");
