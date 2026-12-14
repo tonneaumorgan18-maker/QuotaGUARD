@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuotaGuard — Limites quotidiennes</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
       --bg: #0f172a;
@@ -31,7 +34,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 64px;
+      padding: 24px 16px 96px;
     }
 
     .container {
@@ -129,7 +132,7 @@
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -180,6 +183,31 @@
     .btn-danger-ghost:hover {
       color: var(--red);
       background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Bouton flottant rond (+) fixé en bas à droite */
+    .fab-add {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      line-height: 1;
+      background: var(--accent);
+      color: #082f49;
+      box-shadow: 0 5px 0 var(--accent-dark), 0 10px 24px rgba(0, 0, 0, 0.45);
+      z-index: 40;
+    }
+
+    .fab-add:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent-dark), 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
     .form-card {
@@ -476,9 +504,6 @@
       color: var(--muted);
     }
   </style>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <meta name="theme-color" content="#0f172a" />
 </head>
 <body>
   <div class="container">
@@ -511,7 +536,6 @@
 
     <div id="todayView">
       <div class="toolbar">
-        <button class="btn-primary" id="toggleFormBtn">+ Nouvelle limite</button>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="btn-secondary" id="nextDayBtn">🌙 Terminer la journée</button>
           <button class="btn-danger-ghost" id="resetAllBtn">Réinitialiser</button>
@@ -583,6 +607,8 @@
       <ul class="log-list" id="logList"></ul>
     </section>
   </div>
+
+  <button class="fab-add" id="toggleFormBtn" aria-label="Nouvelle limite" title="Nouvelle limite">+</button>
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
@@ -810,6 +836,7 @@
       document.getElementById("tabHistoryBtn").classList.toggle("active", isHistory);
       document.getElementById("todayView").style.display = isHistory ? "none" : "block";
       document.getElementById("historyView").classList.toggle("active", isHistory);
+      document.getElementById("toggleFormBtn").style.display = isHistory ? "none" : "flex";
     }
 
     function updateHistoryFilters(query) {
@@ -959,7 +986,7 @@
 
       const container = document.getElementById("quotasContainer");
       if (state.quotas.length === 0) {
-        container.innerHTML = `<div class="empty-state">Aucune limite active. Clique sur <strong>+ Nouvelle limite</strong> pour commencer.</div>`;
+        container.innerHTML = `<div class="empty-state">Aucune limite active. Clique sur le bouton <strong>+</strong> en bas à droite pour commencer.</div>`;
         return;
       }
 
@@ -1003,11 +1030,15 @@
     }
 
     const formCard = document.getElementById("createFormCard");
-    document.getElementById("toggleFormBtn").addEventListener("click", () => {
+    const fabBtn = document.getElementById("toggleFormBtn");
+
+    fabBtn.addEventListener("click", () => {
+      triggerAnim(fabBtn, "press-anim");
       state.formOpen = !state.formOpen;
       formCard.classList.toggle("open", state.formOpen);
       saveState();
       if (state.formOpen) {
+        formCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
         document.getElementById("qName").focus();
       }
     });
@@ -1060,7 +1091,12 @@
       renderAll();
     });
 
-    // Vérifie toutes les 30 secondes si minuit est passé
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     syncWithMidnight();
     setInterval(syncWithMidnight, 30000);
 
