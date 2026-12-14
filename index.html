@@ -205,16 +205,16 @@
     .stats-bar {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 136px;
+      justify-content: center;
+      gap: 10px;
+      min-width: 142px;
     }
 
     .stat-pill {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 10px 14px;
     }
 
     .stat-pill .label {
@@ -225,9 +225,9 @@
     }
 
     .stat-pill .value {
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .header-cal-box {
@@ -802,6 +802,117 @@
       font-size: 0.9rem;
     }
 
+    .rank-hero {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .rank-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rank-current-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-track-wrap {
+      position: relative;
+      padding: 8px 0 4px;
+    }
+
+    .rank-track-line {
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .rank-track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rank-timeline-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      position: relative;
+    }
+
+    .rank-step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .rank-step-card.unlocked {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .rank-step-card.current {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .rank-step-card.locked {
+      opacity: 0.72;
+    }
+
+    .rank-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rank-step-name {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-step-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .rank-step-bar-wrap {
+      height: 8px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rank-step-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
     .profile-summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -938,14 +1049,14 @@
       left: 50%;
       bottom: 14px;
       transform: translateX(-50%);
-      width: min(520px, calc(100% - 24px));
-      background: rgba(30, 41, 59, 0.94);
+      width: min(620px, calc(100% - 20px));
+      background: rgba(30, 41, 59, 0.96);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
       z-index: 50;
@@ -956,14 +1067,26 @@
       color: var(--muted);
       border: 1px solid transparent;
       border-radius: 13px;
-      padding: 9px 10px;
-      font-size: 0.84rem;
+      padding: 8px 6px;
+      font-size: 0.78rem;
       font-weight: 700;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 2px;
       box-shadow: none;
+      min-width: 0;
+    }
+
+    .bottom-menu-btn .menu-sub {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .bottom-menu-btn.active {
@@ -975,7 +1098,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: 88px;
       transform: translate(-50%, 16px);
       background: var(--surface-2);
       color: var(--text);
@@ -1010,7 +1133,7 @@
 
       .stat-pill {
         flex: 1;
-        min-width: 96px;
+        min-width: 120px;
       }
 
       .header-cal-box {
@@ -1055,10 +1178,6 @@
             <div class="stat-pill">
               <div class="label">Score</div>
               <div class="value" id="scoreValue">100</div>
-            </div>
-            <div class="stat-pill">
-              <div class="label">Rang</div>
-              <div class="value" id="rankValue">Argent</div>
             </div>
             <div class="stat-pill">
               <div class="label">Limites OK</div>
@@ -1180,6 +1299,30 @@
       </section>
     </div>
 
+    <section class="page-card" id="rankPage" style="display: none;">
+      <h2>🏆 Rang & Ligne du temps</h2>
+      <p class="desc">Découvre tous les rangs disponibles, ta progression sur la ligne du temps et ce qu'il te faut pour passer au palier suivant.</p>
+
+      <div class="rank-hero">
+        <div class="rank-hero-top">
+          <div class="rank-current-title" id="rankPageCurrentTitle">🥈 Rang Argent</div>
+          <span class="badge" id="rankPageScoreBadge">Score : 100 pts</span>
+        </div>
+        <div class="rank-step-sub" id="rankPageNextHint">Plus que 10 pts pour atteindre le rang Or (110 pts).</div>
+        <div class="rank-track-wrap">
+          <div class="rank-track-line">
+            <div class="rank-track-fill" id="rankGlobalProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="rank-timeline-list" id="rankTimelineList"></ul>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-secondary" onclick="switchBottomPage('home')">Retour à l'accueil</button>
+      </div>
+    </section>
+
     <section class="page-card" id="profilePage" style="display: none;">
       <h2>👤 Profil</h2>
       <p class="desc">Personnalise ton identité sur QuotaGuard et retrouve un aperçu de ta progression.</p>
@@ -1286,16 +1429,20 @@
 
   <nav class="bottom-menu-frame" aria-label="Menu principal">
     <button type="button" class="bottom-menu-btn active" id="menuHomeBtn" onclick="switchBottomPage('home')">
-      <span>🏠</span>
-      <span>Accueil</span>
+      <span>🏠 Accueil</span>
+      <span class="menu-sub">Limites</span>
+    </button>
+    <button type="button" class="bottom-menu-btn" id="menuRankBtn" onclick="switchBottomPage('rank')">
+      <span>🏆 Rang</span>
+      <span class="menu-sub" id="bottomRankValue">Argent</span>
     </button>
     <button type="button" class="bottom-menu-btn" id="menuProfileBtn" onclick="switchBottomPage('profile')">
-      <span>👤</span>
-      <span>Profil</span>
+      <span>👤 Profil</span>
+      <span class="menu-sub">Compte</span>
     </button>
     <button type="button" class="bottom-menu-btn" id="menuSettingsBtn" onclick="switchBottomPage('settings')">
-      <span>⚙️</span>
-      <span>Paramètres</span>
+      <span>⚙️ Paramètres</span>
+      <span class="menu-sub">Réglages</span>
     </button>
   </nav>
 
@@ -1303,7 +1450,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const APP_BUILD_TAG = "2026-12-14-v7";
+    const APP_BUILD_TAG = "2026-12-14-v8";
     const WALLPAPER_LABELS = {
       ocean: "Nuit océan",
       forest: "Forêt apaisée",
@@ -1311,6 +1458,54 @@
       violet: "Brume violette",
       slate: "Ardoise mate"
     };
+
+    const RANK_TIMELINE = [
+      {
+        id: "fragile",
+        name: "Fragile",
+        icon: "🪫",
+        minScore: 0,
+        maxScore: 29,
+        color: "#ef4444",
+        desc: "Point de départ ou zone de vigilance : chaque journée respectée te fait remonter."
+      },
+      {
+        id: "bronze",
+        name: "Bronze",
+        icon: "🥉",
+        minScore: 30,
+        maxScore: 69,
+        color: "#d97706",
+        desc: "Premières bases solides : tu reprends la main sur tes limites quotidiennes."
+      },
+      {
+        id: "argent",
+        name: "Argent",
+        icon: "🥈",
+        minScore: 70,
+        maxScore: 109,
+        color: "#38bdf8",
+        desc: "Rythme régulier et maîtrisé : tu gardes le cap sur la durée."
+      },
+      {
+        id: "or",
+        name: "Or",
+        icon: "🥇",
+        minScore: 110,
+        maxScore: 149,
+        color: "#f59e0b",
+        desc: "Grande constance : tes habitudes et tes limites sont bien alignées."
+      },
+      {
+        id: "diamant",
+        name: "Diamant",
+        icon: "💎",
+        minScore: 150,
+        maxScore: null,
+        color: "#22c55e",
+        desc: "Sommet du classement : maîtrise exemplaire de tes quotas jour après jour."
+      }
+    ];
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -1404,7 +1599,7 @@
           selectedDateKey: parsed.selectedDateKey || parsed.activeDateKey || getTodayKey(),
           viewYear: Number.isInteger(parsed.viewYear) ? parsed.viewYear : today.getFullYear(),
           viewMonth: Number.isInteger(parsed.viewMonth) ? parsed.viewMonth : today.getMonth(),
-          activePage: ["home", "profile", "settings"].includes(parsed.activePage) ? parsed.activePage : "home",
+          activePage: ["home", "rank", "profile", "settings"].includes(parsed.activePage) ? parsed.activePage : "home",
           discordChannel: ["welcome", "rules", "creator"].includes(parsed.discordChannel) ? parsed.discordChannel : "welcome",
           historyQuery: typeof parsed.historyQuery === "string" ? parsed.historyQuery : "",
           historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
@@ -1454,12 +1649,87 @@
       return Math.max(0, q.baseLimit - q.debt);
     }
 
+    function getRankObj(score) {
+      let current = RANK_TIMELINE[0];
+      for (const r of RANK_TIMELINE) {
+        if (score >= r.minScore) {
+          current = r;
+        }
+      }
+      return current;
+    }
+
     function getRank(score) {
-      if (score >= 150) return "Diamant";
-      if (score >= 110) return "Or";
-      if (score >= 70) return "Argent";
-      if (score >= 30) return "Bronze";
-      return "Fragile";
+      return getRankObj(score).name;
+    }
+
+    function renderRankPage() {
+      const score = Number(state.score) || 0;
+      const currentRank = getRankObj(score);
+      const currentIndex = RANK_TIMELINE.findIndex((r) => r.id === currentRank.id);
+      const nextRank = currentIndex >= 0 && currentIndex < RANK_TIMELINE.length - 1
+        ? RANK_TIMELINE[currentIndex + 1]
+        : null;
+
+      document.getElementById("rankPageCurrentTitle").textContent = `${currentRank.icon} Rang ${currentRank.name}`;
+      document.getElementById("rankPageScoreBadge").textContent = `Score : ${score} pts`;
+
+      const hintEl = document.getElementById("rankPageNextHint");
+      if (nextRank) {
+        const remaining = Math.max(0, nextRank.minScore - score);
+        hintEl.textContent = `Plus que ${remaining} pt${remaining > 1 ? "s" : ""} pour atteindre le rang ${nextRank.name} (${nextRank.minScore} pts).`;
+      } else {
+        hintEl.textContent = `Rang maximum atteint (${currentRank.name} — ${currentRank.minScore}+ pts) !`;
+      }
+
+      const maxScale = 180;
+      const globalPct = Math.max(0, Math.min(100, (score / maxScale) * 100));
+      document.getElementById("rankGlobalProgressFill").style.width = `${globalPct}%`;
+
+      const listEl = document.getElementById("rankTimelineList");
+      listEl.innerHTML = RANK_TIMELINE.map((r, idx) => {
+        const isCurrent = r.id === currentRank.id;
+        const isUnlocked = score >= r.minScore;
+        const statusClass = isCurrent ? "current" : (isUnlocked ? "unlocked" : "locked");
+
+        let statusBadge = "Verrouillé";
+        if (isCurrent) statusBadge = "Rang actuel";
+        else if (isUnlocked) statusBadge = "Débloqué";
+
+        const nextMin = idx < RANK_TIMELINE.length - 1 ? RANK_TIMELINE[idx + 1].minScore : r.minScore + 50;
+        let stepPct = 0;
+        if (!isUnlocked) {
+          const prevMin = idx > 0 ? RANK_TIMELINE[idx - 1].minScore : 0;
+          const span = Math.max(1, r.minScore - prevMin);
+          stepPct = Math.max(0, Math.min(100, ((score - prevMin) / span) * 100));
+        } else if (isCurrent && nextRank) {
+          const span = Math.max(1, nextMin - r.minScore);
+          stepPct = Math.max(8, Math.min(100, ((score - r.minScore) / span) * 100));
+        } else {
+          stepPct = 100;
+        }
+
+        const thresholdText = r.maxScore !== null
+          ? `${r.minScore} à ${r.maxScore} pts`
+          : `${r.minScore}+ pts`;
+
+        return `
+          <li class="rank-step-card ${statusClass}">
+            <div class="rank-step-top">
+              <div class="rank-step-name">
+                <span>${r.icon}</span>
+                <span>${escapeHtml(r.name)}</span>
+                <span class="badge">${thresholdText}</span>
+              </div>
+              <span class="badge">${statusBadge}</span>
+            </div>
+            <div class="rank-step-sub">${escapeHtml(r.desc)}</div>
+            <div class="rank-step-bar-wrap">
+              <div class="rank-step-bar-fill" style="width: ${stepPct}%; background: ${r.color};"></div>
+            </div>
+          </li>
+        `;
+      }).join("");
     }
 
     function triggerAnim(element, className) {
@@ -1529,7 +1799,7 @@
     }
 
     function switchBottomPage(pageName) {
-      state.activePage = ["home", "profile", "settings"].includes(pageName) ? pageName : "home";
+      state.activePage = ["home", "rank", "profile", "settings"].includes(pageName) ? pageName : "home";
       if (state.activePage !== "home") {
         state.formOpen = false;
       }
@@ -1548,18 +1818,24 @@
     function renderBottomPages() {
       const page = state.activePage || "home";
       document.getElementById("homePage").style.display = page === "home" ? "block" : "none";
+      document.getElementById("rankPage").style.display = page === "rank" ? "grid" : "none";
       document.getElementById("profilePage").style.display = page === "profile" ? "grid" : "none";
       document.getElementById("settingsPage").style.display = page === "settings" ? "grid" : "none";
 
       document.getElementById("menuHomeBtn").classList.toggle("active", page === "home");
+      document.getElementById("menuRankBtn").classList.toggle("active", page === "rank");
       document.getElementById("menuProfileBtn").classList.toggle("active", page === "profile");
       document.getElementById("menuSettingsBtn").classList.toggle("active", page === "settings");
+
+      const currentRankName = getRank(state.score);
+      document.getElementById("bottomRankValue").textContent = currentRankName;
 
       const memberName = state.profile.name || "Membre";
       document.getElementById("headerMemberBadge").textContent = `👋 ${memberName}`;
 
       renderDiscordChannelBox();
       applyWallpaper();
+      renderRankPage();
 
       const calBox = document.getElementById("headerCalendarBox");
       if (calBox) {
@@ -1570,7 +1846,7 @@
       document.getElementById("toggleCalendarBtn").textContent = state.settings.showCalendar ? "Visible" : "Masqué";
 
       document.getElementById("profileDisplayName").textContent = memberName;
-      document.getElementById("profileRankValue").textContent = getRank(state.score);
+      document.getElementById("profileRankValue").textContent = currentRankName;
       document.getElementById("profileScoreValue").textContent = state.score;
       document.getElementById("profileQuotasCount").textContent = state.quotas.length;
 
@@ -1788,6 +2064,7 @@
 
       saveState();
       updateHeaderAndLogs();
+      renderRankPage();
       updateCard(q);
 
       if (btnEl) triggerAnim(btnEl, "press-anim");
@@ -1811,6 +2088,7 @@
       addLog(`Dernier +1 annulé sur ${q.icon} ${q.name} (${q.count}/${limit}).`);
       saveState();
       updateHeaderAndLogs();
+      renderRankPage();
       updateCard(q);
       showToast(`-1 sur ${q.name}`);
     }
@@ -2002,7 +2280,7 @@
     function updateHeaderAndLogs() {
       const okCount = state.quotas.filter((q) => q.count <= getEffectiveLimit(q)).length;
       document.getElementById("scoreValue").textContent = state.score;
-      document.getElementById("rankValue").textContent = getRank(state.score);
+      document.getElementById("bottomRankValue").textContent = getRank(state.score);
       document.getElementById("okQuotasValue").textContent = `${okCount}/${state.quotas.length}`;
       document.getElementById("saveHint").textContent = formatTimeLabel(state.lastUpdated);
       renderMonthCalendar();
