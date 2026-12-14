@@ -7,6 +7,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="theme-color" content="#0f172a" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -38,7 +39,7 @@
     }
 
     .app-shell {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       gap: 20px;
@@ -48,11 +49,11 @@
     .container {
       flex: 1;
       min-width: 0;
-      max-width: 840px;
+      max-width: 820px;
     }
 
     .side-calendar-panel {
-      width: 224px;
+      width: 300px;
       flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -65,61 +66,91 @@
       top: 24px;
     }
 
-    .mini-calendar {
-      width: 100%;
-      height: 132px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+    .cal-top-bar {
       display: flex;
-      flex-direction: column;
-    }
-
-    .mini-calendar-top {
-      height: 24px;
-      background: rgba(56, 189, 248, 0.22);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
-    }
-
-    .mini-calendar-ring {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .mini-calendar-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 5px;
-      padding: 8px;
       align-items: center;
-      justify-items: center;
+      gap: 8px;
     }
 
-    .cal-cell {
-      width: 100%;
-      height: 100%;
-      border-radius: 5px;
-      background: rgba(15, 23, 42, 0.6);
+    .cal-month-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .cal-nav-btns {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--muted);
+      text-transform: uppercase;
     }
 
-    .cal-cell.today-cell {
+    .full-month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .month-day-btn {
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .month-day-btn.muted-day {
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--muted);
+      opacity: 0.55;
+    }
+
+    .month-day-btn.today-day {
       background: var(--accent);
       color: #082f49;
+    }
+
+    .month-day-btn.selected-day {
+      border-color: var(--green);
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+
+    .event-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      margin-top: 2px;
     }
 
     .date-bottom-left {
@@ -139,18 +170,62 @@
     }
 
     .date-bottom-left .value {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       margin-top: 2px;
       color: var(--text);
     }
 
-    .side-summary {
-      font-size: 0.8rem;
+    .gcal-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .gcal-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gcal-status {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
       color: var(--muted);
-      line-height: 1.4;
-      padding-top: 4px;
-      border-top: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .gcal-status.connected {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .gcal-box p {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .gcal-events-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .gcal-event-item {
+      background: var(--bg);
+      padding: 7px 9px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
     }
 
     header {
@@ -244,7 +319,7 @@
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       gap: 10px;
       margin-bottom: 20px;
@@ -680,7 +755,7 @@
       transform: translate(-50%, 0);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .app-shell {
         flex-direction: column;
       }
@@ -690,21 +765,6 @@
         max-width: 100%;
         width: 100%;
         position: static;
-      }
-
-      .side-calendar-panel {
-        flex-direction: row;
-        align-items: center;
-      }
-
-      .mini-calendar {
-        width: 110px;
-        height: 92px;
-        flex-shrink: 0;
-      }
-
-      .side-summary {
-        display: none;
       }
     }
   </style>
@@ -746,7 +806,6 @@
             <button class="btn-ghost" id="importJsonBtn" onclick="triggerImportBackup()">⬆️ Importer</button>
             <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="handleImportFile(event)" />
           </div>
-          <button class="btn-danger-ghost" id="resetAllBtn">Réinitialiser</button>
         </div>
 
         <section class="form-card" id="createFormCard">
@@ -815,21 +874,43 @@
       </section>
     </div>
 
-    <aside class="side-calendar-panel" aria-label="Calendrier et date">
-      <div class="mini-calendar" id="miniCalendar" aria-hidden="true">
-        <div class="mini-calendar-top">
-          <span class="mini-calendar-ring"></span>
-          <span class="mini-calendar-ring"></span>
+    <aside class="side-calendar-panel" aria-label="Calendrier mensuel et Google Calendar">
+      <div class="cal-top-bar">
+        <span class="cal-month-title" id="calMonthTitle">Mois</span>
+        <div class="cal-nav-btns">
+          <button class="cal-nav-btn" onclick="changeCalendarMonth(-1)" title="Mois précédent">‹</button>
+          <button class="cal-nav-btn" onclick="changeCalendarMonth(0)" title="Aujourd'hui">•</button>
+          <button class="cal-nav-btn" onclick="changeCalendarMonth(1)" title="Mois suivant">›</button>
         </div>
-        <div class="mini-calendar-grid" id="miniCalendarGrid"></div>
       </div>
+
+      <div class="cal-weekdays">
+        <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+      </div>
+
+      <div class="full-month-grid" id="fullMonthGrid"></div>
+
       <div class="date-bottom-left">
-        <div class="label">Date</div>
+        <div class="label">Date sélectionnée / active</div>
         <div class="value" id="dateValue">--/--/----</div>
       </div>
-      <p class="side-summary" id="sideSummary">
-        Chaque journée sans dépassement rapporte +5 pts par limite et réduit d'1 unité les dettes actives à minuit.
-      </p>
+
+      <div class="gcal-box">
+        <div class="gcal-header-row">
+          <strong>📅 Google Calendar</strong>
+          <span class="gcal-status" id="gcalStatusBadge">Déconnecté</span>
+        </div>
+        <p id="gcalHelperText">Connecte ton compte Google ou importe un fichier .ics pour afficher tes événements.</p>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button class="btn-primary" style="padding: 6px 10px; font-size: 0.78rem;" onclick="connectGoogleCalendar()">Connecter Google</button>
+          <button class="btn-ghost" onclick="openGoogleCalendarApiModal()">Config API</button>
+          <button class="btn-ghost" onclick="document.getElementById('icsFileInput').click()">Importer .ics</button>
+          <input type="file" id="icsFileInput" accept=".ics,text/calendar" style="display: none;" onchange="handleIcsFile(event)" />
+        </div>
+        <ul class="gcal-events-list" id="gcalEventsList">
+          <li class="gcal-event-item" style="color: var(--muted); border-left-color: var(--border);">Aucun événement chargé pour cette date.</li>
+        </ul>
+      </div>
     </aside>
   </div>
 
@@ -838,6 +919,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
+    const GCAL_SCOPE = "https://www.googleapis.com/auth/calendar.readonly";
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -865,33 +947,22 @@
       return formatted.charAt(0).toUpperCase() + formatted.slice(1);
     }
 
-    function renderMiniCalendar(dateKey) {
-      const grid = document.getElementById("miniCalendarGrid");
-      if (!grid) return;
-      const dt = parseDateKey(dateKey);
-      const dayNum = dt.getDate();
-      const startDay = Math.max(1, dayNum - 5);
-      const cells = [];
-
-      for (let i = 0; i < 12; i++) {
-        const d = startDay + i;
-        const isToday = d === dayNum;
-        cells.push(`<span class="cal-cell ${isToday ? "today-cell" : ""}">${d}</span>`);
-      }
-
-      grid.innerHTML = cells.join("");
-    }
-
     const defaultState = {
       score: 100,
       day: 1,
       activeDateKey: getTodayKey(),
+      selectedDateKey: getTodayKey(),
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth(),
       activeTab: "today",
       historyQuery: "",
       historyFilter: "all",
       formOpen: false,
       editingId: null,
       lastUpdated: null,
+      gcalClientId: "",
+      gcalCalendarId: "primary",
+      calendarEvents: [],
       quotas: [
         { id: "q1", icon: "🍔", name: "Hamburgers", baseLimit: 2, debt: 0, count: 0, unit: "fois", mode: "cool" },
         { id: "q2", icon: "🎮", name: "Jeux vidéo", baseLimit: 1, debt: 0, count: 0, unit: "session", mode: "strict" }
@@ -901,6 +972,7 @@
     };
 
     let state = loadState();
+    let gcalAccessToken = null;
     let toastTimer = null;
 
     function showToast(message) {
@@ -919,13 +991,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
+        const today = new Date();
         return {
           ...structuredClone(defaultState),
           ...parsed,
           activeDateKey: parsed.activeDateKey || getTodayKey(),
+          selectedDateKey: parsed.selectedDateKey || parsed.activeDateKey || getTodayKey(),
+          viewYear: Number.isInteger(parsed.viewYear) ? parsed.viewYear : today.getFullYear(),
+          viewMonth: Number.isInteger(parsed.viewMonth) ? parsed.viewMonth : today.getMonth(),
           historyQuery: typeof parsed.historyQuery === "string" ? parsed.historyQuery : "",
           historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
           editingId: typeof parsed.editingId === "string" ? parsed.editingId : null,
+          gcalClientId: typeof parsed.gcalClientId === "string" ? parsed.gcalClientId : "",
+          gcalCalendarId: typeof parsed.gcalCalendarId === "string" ? parsed.gcalCalendarId : "primary",
+          calendarEvents: Array.isArray(parsed.calendarEvents) ? parsed.calendarEvents : [],
           quotas: Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas),
           history: Array.isArray(parsed.history) ? parsed.history : [],
           logs: Array.isArray(parsed.logs) ? parsed.logs : structuredClone(defaultState.logs)
@@ -971,6 +1050,273 @@
       element.classList.remove(className);
       void element.offsetWidth;
       element.classList.add(className);
+    }
+
+    function changeCalendarMonth(delta) {
+      if (delta === 0) {
+        const now = new Date();
+        state.viewYear = now.getFullYear();
+        state.viewMonth = now.getMonth();
+        state.selectedDateKey = getTodayKey(now);
+      } else {
+        const moved = new Date(state.viewYear, state.viewMonth + delta, 1);
+        state.viewYear = moved.getFullYear();
+        state.viewMonth = moved.getMonth();
+      }
+      saveState();
+      renderMonthCalendar();
+      renderSelectedDateEvents();
+      if (gcalAccessToken) {
+        fetchGoogleCalendarMonthEvents();
+      }
+    }
+
+    function selectCalendarDay(dateKey) {
+      state.selectedDateKey = dateKey;
+      saveState();
+      renderMonthCalendar();
+      renderSelectedDateEvents();
+    }
+
+    function renderMonthCalendar() {
+      const grid = document.getElementById("fullMonthGrid");
+      const titleEl = document.getElementById("calMonthTitle");
+      if (!grid || !titleEl) return;
+
+      const year = state.viewYear;
+      const month = state.viewMonth;
+      const firstOfMonth = new Date(year, month, 1);
+      titleEl.textContent = firstOfMonth.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+
+      const startWeekday = (firstOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      const todayKey = getTodayKey();
+      const selectedKey = state.selectedDateKey || state.activeDateKey;
+
+      const eventDatesSet = new Set(state.calendarEvents.map((ev) => ev.dateKey));
+      const cells = [];
+
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        const dayNum = prevMonthDays - i;
+        const dt = new Date(year, month - 1, dayNum);
+        const key = getTodayKey(dt);
+        cells.push(`<button type="button" class="month-day-btn muted-day" onclick="selectCalendarDay('${key}')">${dayNum}</button>`);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const key = getTodayKey(dt);
+        const isToday = key === todayKey;
+        const isSelected = key === selectedKey;
+        const hasEvent = eventDatesSet.has(key);
+        cells.push(`
+          <button type="button" class="month-day-btn ${isToday ? "today-day" : ""} ${isSelected ? "selected-day" : ""}" onclick="selectCalendarDay('${key}')">
+            <span>${d}</span>
+            ${hasEvent ? `<span class="event-dot"></span>` : ""}
+          </button>
+        `);
+      }
+
+      let nextDay = 1;
+      while (cells.length < 42) {
+        const dt = new Date(year, month + 1, nextDay++);
+        const key = getTodayKey(dt);
+        cells.push(`<button type="button" class="month-day-btn muted-day" onclick="selectCalendarDay('${key}')">${dt.getDate()}</button>`);
+      }
+
+      grid.innerHTML = cells.join("");
+      document.getElementById("dateValue").textContent = formatDateShort(selectedKey);
+    }
+
+    function renderSelectedDateEvents() {
+      const listEl = document.getElementById("gcalEventsList");
+      if (!listEl) return;
+      const targetKey = state.selectedDateKey || state.activeDateKey;
+      const matching = state.calendarEvents.filter((ev) => ev.dateKey === targetKey);
+
+      if (matching.length === 0) {
+        listEl.innerHTML = `<li class="gcal-event-item" style="color: var(--muted); border-left-color: var(--border);">Aucun événement le ${escapeHtml(formatDateShort(targetKey))}.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = matching.map((ev) => `
+        <li class="gcal-event-item">
+          <strong>${escapeHtml(ev.summary || "Événement")}</strong>
+          ${ev.timeLabel ? `<div style="color: var(--muted); font-size: 0.72rem;">${escapeHtml(ev.timeLabel)}</div>` : ""}
+        </li>
+      `).join("");
+    }
+
+    function updateGcalUi() {
+      const badge = document.getElementById("gcalStatusBadge");
+      const helper = document.getElementById("gcalHelperText");
+      if (!badge || !helper) return;
+
+      if (gcalAccessToken) {
+        badge.textContent = "Connecté";
+        badge.classList.add("connected");
+        helper.textContent = `Connecté au calendrier (${state.gcalCalendarId || "primary"}).`;
+      } else if (state.gcalClientId) {
+        badge.textContent = "Prêt";
+        badge.classList.remove("connected");
+        helper.textContent = "Client ID configuré. Clique sur Connecter Google pour charger tes événements.";
+      } else {
+        badge.textContent = "Déconnecté";
+        badge.classList.remove("connected");
+        helper.textContent = "Configure ton Client ID Google ou importe un fichier .ics.";
+      }
+    }
+
+    function openGoogleCalendarApiModal() {
+      const clientId = window.prompt(
+        "Entre ton Google Cloud OAuth Client ID (ex. 123456-abc.apps.googleusercontent.com) :",
+        state.gcalClientId || ""
+      );
+      if (clientId === null) return;
+
+      const calId = window.prompt(
+        "ID du calendrier Google (garde 'primary' pour ton calendrier principal) :",
+        state.gcalCalendarId || "primary"
+      );
+      if (calId === null) return;
+
+      state.gcalClientId = clientId.trim();
+      state.gcalCalendarId = (calId || "").trim() || "primary";
+      addLog("Paramètres Google Calendar mis à jour.");
+      saveState();
+      updateGcalUi();
+      showToast("Configuration Google enregistrée");
+    }
+
+    function connectGoogleCalendar() {
+      if (!state.gcalClientId) {
+        openGoogleCalendarApiModal();
+        if (!state.gcalClientId) return;
+      }
+
+      if (!window.google?.accounts?.oauth2) {
+        showToast("Service Google non chargé — vérifie ta connexion");
+        return;
+      }
+
+      const tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: state.gcalClientId,
+        scope: GCAL_SCOPE,
+        callback: (tokenResponse) => {
+          if (tokenResponse?.error || !tokenResponse?.access_token) {
+            showToast("Connexion Google annulée ou refusée");
+            return;
+          }
+          gcalAccessToken = tokenResponse.access_token;
+          updateGcalUi();
+          fetchGoogleCalendarMonthEvents();
+        }
+      });
+
+      tokenClient.requestAccessToken({ prompt: "consent" });
+    }
+
+    async function fetchGoogleCalendarMonthEvents() {
+      if (!gcalAccessToken) return;
+
+      const timeMin = new Date(state.viewYear, state.viewMonth, 1).toISOString();
+      const timeMax = new Date(state.viewYear, state.viewMonth + 1, 0, 23, 59, 59).toISOString();
+      const calIdEncoded = encodeURIComponent(state.gcalCalendarId || "primary");
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${calIdEncoded}/events?singleEvents=true&orderBy=startTime&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
+
+      try {
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${gcalAccessToken}` }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const items = Array.isArray(data.items) ? data.items : [];
+
+        const mapped = items.map((ev) => {
+          const startRaw = ev.start?.dateTime || ev.start?.date || "";
+          let dateKey = "";
+          let timeLabel = "Journée entière";
+
+          if (ev.start?.date) {
+            dateKey = ev.start.date;
+          } else if (startRaw) {
+            const dt = new Date(startRaw);
+            dateKey = getTodayKey(dt);
+            timeLabel = dt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          }
+
+          return {
+            dateKey,
+            timeLabel,
+            summary: ev.summary || "Événement Google Calendar"
+          };
+        }).filter((ev) => Boolean(ev.dateKey));
+
+        // Fusionne en remplaçant les événements du mois chargé
+        const monthPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, "0")}-`;
+        const otherMonths = state.calendarEvents.filter((ev) => !ev.dateKey.startsWith(monthPrefix));
+        state.calendarEvents = [...otherMonths, ...mapped];
+
+        addLog(`Google Calendar synchronisé : ${mapped.length} événement(s) sur le mois.`);
+        saveState();
+        renderMonthCalendar();
+        renderSelectedDateEvents();
+        renderAll();
+        showToast(`${mapped.length} événement(s) Google chargé(s)`);
+      } catch {
+        showToast("Erreur lors de la lecture Google Calendar");
+      }
+    }
+
+    function parseIcsDate(rawVal) {
+      const clean = String(rawVal || "").trim();
+      const match = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);
+      if (!match) return null;
+      const dateKey = `${match[1]}-${match[2]}-${match[3]}`;
+      const timeLabel = match[4] && match[5] ? `${match[4]}:${match[5]}` : "Journée entière";
+      return { dateKey, timeLabel };
+    }
+
+    function handleIcsFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || "").replace(/\r\n /g, "");
+        const blocks = text.split("BEGIN:VEVENT").slice(1);
+        const parsedEvents = [];
+
+        for (const block of blocks) {
+          const dtStartLine = block.split("\n").find((l) => l.startsWith("DTSTART"));
+          const summaryLine = block.split("\n").find((l) => l.startsWith("SUMMARY"));
+          if (!dtStartLine) continue;
+
+          const rawDate = dtStartLine.split(":")[1] || "";
+          const dtInfo = parseIcsDate(rawDate);
+          if (!dtInfo) continue;
+
+          const summary = (summaryLine ? summaryLine.split(":").slice(1).join(":") : "Événement Google Calendar").trim();
+          parsedEvents.push({
+            dateKey: dtInfo.dateKey,
+            timeLabel: dtInfo.timeLabel,
+            summary
+          });
+        }
+
+        state.calendarEvents = parsedEvents;
+        addLog(`Calendrier Google (.ics) importé : ${parsedEvents.length} événement(s).`);
+        saveState();
+        renderMonthCalendar();
+        renderSelectedDateEvents();
+        renderAll();
+        showToast(`${parsedEvents.length} événement(s) importé(s)`);
+      };
+      reader.readAsText(file);
+      event.target.value = "";
     }
 
     function closeCurrentDayAndStartNext(nextDateKey) {
@@ -1246,9 +1592,10 @@
       document.getElementById("scoreValue").textContent = state.score;
       document.getElementById("rankValue").textContent = getRank(state.score);
       document.getElementById("okQuotasValue").textContent = `${okCount}/${state.quotas.length}`;
-      document.getElementById("dateValue").textContent = formatDateShort(state.activeDateKey);
       document.getElementById("saveHint").textContent = formatTimeLabel(state.lastUpdated);
-      renderMiniCalendar(state.activeDateKey);
+      updateGcalUi();
+      renderMonthCalendar();
+      renderSelectedDateEvents();
 
       const logList = document.getElementById("logList");
       logList.innerHTML = state.logs.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("");
@@ -1403,6 +1750,7 @@
             ...structuredClone(defaultState),
             ...imported,
             activeDateKey: imported.activeDateKey || getTodayKey(),
+            selectedDateKey: imported.selectedDateKey || imported.activeDateKey || getTodayKey(),
             quotas: imported.quotas,
             history: Array.isArray(imported.history) ? imported.history : [],
             logs: Array.isArray(imported.logs) ? imported.logs : []
@@ -1479,16 +1827,6 @@
       saveState();
       renderAll();
       showToast("Nouvelle limite ajoutée");
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!window.confirm("Réinitialiser complètement le score, l'historique et les limites par défaut ?")) return;
-      state = structuredClone(defaultState);
-      state.activeDateKey = getTodayKey();
-      state.logs = [`${formatDateShort(state.activeDateKey)} — Application réinitialisée.`];
-      saveState();
-      renderAll();
-      showToast("Application réinitialisée");
     });
 
     if ("serviceWorker" in navigator) {
