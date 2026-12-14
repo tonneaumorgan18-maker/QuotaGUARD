@@ -39,7 +39,7 @@
     }
 
     .app-shell {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       gap: 20px;
@@ -53,7 +53,7 @@
     }
 
     .side-calendar-panel {
-      width: 300px;
+      width: 310px;
       flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -216,7 +216,7 @@
       list-style: none;
       display: grid;
       gap: 6px;
-      max-height: 150px;
+      max-height: 145px;
       overflow-y: auto;
       font-size: 0.78rem;
     }
@@ -874,7 +874,7 @@
       </section>
     </div>
 
-    <aside class="side-calendar-panel" aria-label="Calendrier mensuel et Google Calendar">
+    <aside class="side-calendar-panel" aria-label="Calendrier mensuel, Google Calendar et activité réseau">
       <div class="cal-top-bar">
         <span class="cal-month-title" id="calMonthTitle">Mois</span>
         <div class="cal-nav-btns">
@@ -909,6 +909,21 @@
         </div>
         <ul class="gcal-events-list" id="gcalEventsList">
           <li class="gcal-event-item" style="color: var(--muted); border-left-color: var(--border);">Aucun événement chargé pour cette date.</li>
+        </ul>
+      </div>
+
+      <div class="gcal-box">
+        <div class="gcal-header-row">
+          <strong>🌐 Réseau & Activité</strong>
+          <span class="gcal-status" id="syncStatusBadge">Local</span>
+        </div>
+        <p id="syncHelperText">Relie toutes les instances à un même salon Supabase pour synchroniser et voir ce que font les utilisateurs.</p>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button class="btn-ghost" onclick="openSyncConfigModal()">Config Réseau</button>
+          <button class="btn-ghost" onclick="refreshNetworkNow()">Actualiser</button>
+        </div>
+        <ul class="gcal-events-list" id="networkActivityList">
+          <li class="gcal-event-item" style="color: var(--muted); border-left-color: var(--border);">Mode local actif. Configure Supabase pour suivre l'activité partagée.</li>
         </ul>
       </div>
     </aside>
@@ -963,6 +978,11 @@
       gcalClientId: "",
       gcalCalendarId: "primary",
       calendarEvents: [],
+      supabaseUrl: "",
+      supabaseAnonKey: "",
+      roomCode: "public-room",
+      actorName: "Utilisateur",
+      remoteActivities: [],
       quotas: [
         { id: "q1", icon: "🍔", name: "Hamburgers", baseLimit: 2, debt: 0, count: 0, unit: "fois", mode: "cool" },
         { id: "q2", icon: "🎮", name: "Jeux vidéo", baseLimit: 1, debt: 0, count: 0, unit: "session", mode: "strict" }
@@ -974,6 +994,7 @@
     let state = loadState();
     let gcalAccessToken = null;
     let toastTimer = null;
+    let isApplyingRemoteState = false;
 
     function showToast(message) {
       const toastEl = document.getElementById("toastBox");
@@ -1005,6 +1026,11 @@
           gcalClientId: typeof parsed.gcalClientId === "string" ? parsed.gcalClientId : "",
           gcalCalendarId: typeof parsed.gcalCalendarId === "string" ? parsed.gcalCalendarId : "primary",
           calendarEvents: Array.isArray(parsed.calendarEvents) ? parsed.calendarEvents : [],
+          supabaseUrl: typeof parsed.supabaseUrl === "string" ? parsed.supabaseUrl : "",
+          supabaseAnonKey: typeof parsed.supabaseAnonKey === "string" ? parsed.supabaseAnonKey : "",
+          roomCode: typeof parsed.roomCode === "string" && parsed.roomCode.trim() ? parsed.roomCode.trim() : "public-room",
+          actorName: typeof parsed.actorName === "string" && parsed.actorName.trim() ? parsed.actorName.trim() : "Utilisateur",
+          remoteActivities: Array.isArray(parsed.remoteActivities) ? parsed.remoteActivities : [],
           quotas: Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas),
           history: Array.isArray(parsed.history) ? parsed.history : [],
           logs: Array.isArray(parsed.logs) ? parsed.logs : structuredClone(defaultState.logs)
@@ -1012,6 +1038,212 @@
       } catch {
         return structuredClone(defaultState);
       }
+    }
+
+    function hasSupabaseConfig() {
+      return Boolean(state.supabaseUrl && state.supabaseAnonKey && state.roomCode);
+    }
+
+    function getSharedPayload() {
+      return {
+        score: state.score,
+        day: state.day,
+        activeDateKey: state.activeDateKey,
+        lastUpdated: state.lastUpdated,
+        quotas: state.quotas,
+        history: state.history
+      };
+    }
+
+    async function pushSharedState() {
+      if (!hasSupabaseConfig() || isApplyingRemoteState) return;
+      const baseUrl = state.supabaseUrl.replace(/\/+$/, "");
+      const endpoint = `${baseUrl}/rest/v1/shared_spaces`;
+
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": state.supabaseAnonKey,
+            "Authorization": `Bearer ${state.supabaseAnonKey}`,
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify([{
+            room_code: state.roomCode,
+            state_json: getSharedPayload(),
+            updated_at: new Date().toISOString()
+          }])
+        });
+      } catch {
+        // Garde le fonctionnement local même si la requête réseau échoue
+      }
+    }
+
+    async function recordRemoteActivity(actionText) {
+      if (!hasSupabaseConfig()) return;
+      const baseUrl = state.supabaseUrl.replace(/\/+$/, "");
+      const endpoint = `${baseUrl}/rest/v1/activity_logs`;
+
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": state.supabaseAnonKey,
+            "Authorization": `Bearer ${state.supabaseAnonKey}`
+          },
+          body: JSON.stringify([{
+            room_code: state.roomCode,
+            actor_name: state.actorName || "Utilisateur",
+            action_text: actionText
+          }])
+        });
+      } catch {
+        // Ignore les erreurs réseau ponctuelles
+      }
+    }
+
+    async function refreshNetworkNow() {
+      if (!hasSupabaseConfig()) {
+        renderNetworkActivity();
+        showToast("Configure Supabase pour synchroniser");
+        return;
+      }
+
+      const baseUrl = state.supabaseUrl.replace(/\/+$/, "");
+      const roomEncoded = encodeURIComponent(state.roomCode);
+
+      try {
+        const [spaceRes, logsRes] = await Promise.all([
+          fetch(`${baseUrl}/rest/v1/shared_spaces?room_code=eq.${roomEncoded}&select=state_json,updated_at`, {
+            headers: {
+              "apikey": state.supabaseAnonKey,
+              "Authorization": `Bearer ${state.supabaseAnonKey}`
+            }
+          }),
+          fetch(`${baseUrl}/rest/v1/activity_logs?room_code=eq.${roomEncoded}&order=id.desc&limit=20`, {
+            headers: {
+              "apikey": state.supabaseAnonKey,
+              "Authorization": `Bearer ${state.supabaseAnonKey}`
+            }
+          })
+        ]);
+
+        if (logsRes.ok) {
+          const rows = await logsRes.json();
+          if (Array.isArray(rows)) {
+            state.remoteActivities = rows;
+          }
+        }
+
+        if (spaceRes.ok) {
+          const spaceRows = await spaceRes.json();
+          const remote = spaceRows?.[0]?.state_json;
+          if (remote && remote.lastUpdated && remote.lastUpdated !== state.lastUpdated) {
+            const remoteTime = new Date(remote.lastUpdated).getTime();
+            const localTime = state.lastUpdated ? new Date(state.lastUpdated).getTime() : 0;
+            if (remoteTime > localTime) {
+              isApplyingRemoteState = true;
+              state.score = typeof remote.score === "number" ? remote.score : state.score;
+              state.day = typeof remote.day === "number" ? remote.day : state.day;
+              state.activeDateKey = remote.activeDateKey || state.activeDateKey;
+              if (Array.isArray(remote.quotas)) state.quotas = remote.quotas;
+              if (Array.isArray(remote.history)) state.history = remote.history;
+              state.lastUpdated = remote.lastUpdated;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              isApplyingRemoteState = false;
+              renderAll();
+            }
+          }
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderNetworkActivity();
+      } catch {
+        // Ignore si indisponible
+      }
+    }
+
+    function openSyncConfigModal() {
+      const url = window.prompt(
+        "URL du projet Supabase (ex. https://xxxx.supabase.co) :",
+        state.supabaseUrl || ""
+      );
+      if (url === null) return;
+
+      const key = window.prompt(
+        "Clé publique Supabase (anon / publishable key) :",
+        state.supabaseAnonKey || ""
+      );
+      if (key === null) return;
+
+      const room = window.prompt(
+        "Code du salon partagé (toutes les applis avec le même code sont reliées) :",
+        state.roomCode || "public-room"
+      );
+      if (room === null) return;
+
+      const actor = window.prompt(
+        "Ton nom affiché dans le journal d'activité :",
+        state.actorName || "Utilisateur"
+      );
+      if (actor === null) return;
+
+      state.supabaseUrl = url.trim();
+      state.supabaseAnonKey = key.trim();
+      state.roomCode = (room || "").trim() || "public-room";
+      state.actorName = (actor || "").trim() || "Utilisateur";
+      saveState();
+      updateSyncUi();
+      pushSharedState();
+      recordRemoteActivity("a rejoint et configuré le salon partagé.");
+      refreshNetworkNow();
+      showToast("Configuration réseau enregistrée");
+    }
+
+    function updateSyncUi() {
+      const badge = document.getElementById("syncStatusBadge");
+      const helper = document.getElementById("syncHelperText");
+      if (!badge || !helper) return;
+
+      if (hasSupabaseConfig()) {
+        badge.textContent = `Salon : ${state.roomCode}`;
+        badge.classList.add("connected");
+        helper.textContent = `Connecté en tant que ${state.actorName}. Les actions sont synchronisées et visibles ici.`;
+      } else {
+        badge.textContent = "Local";
+        badge.classList.remove("connected");
+        helper.textContent = "Mode local actif. Configure Supabase pour relier les applications et voir l'activité.";
+      }
+    }
+
+    function renderNetworkActivity() {
+      const listEl = document.getElementById("networkActivityList");
+      if (!listEl) return;
+
+      if (!hasSupabaseConfig()) {
+        listEl.innerHTML = `<li class="gcal-event-item" style="color: var(--muted); border-left-color: var(--border);">Aucune connexion Supabase configurée.</li>`;
+        return;
+      }
+
+      if (!Array.isArray(state.remoteActivities) || state.remoteActivities.length === 0) {
+        listEl.innerHTML = `<li class="gcal-event-item" style="color: var(--muted); border-left-color: var(--border);">Aucune activité enregistrée dans ce salon pour l'instant.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = state.remoteActivities.map((row) => {
+        const dt = row.created_at ? new Date(row.created_at) : null;
+        const timeStr = dt && !Number.isNaN(dt.getTime())
+          ? dt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+          : "";
+        return `
+          <li class="gcal-event-item">
+            <strong>${escapeHtml(row.actor_name || "Utilisateur")}</strong> ${escapeHtml(row.action_text || "")}
+            ${timeStr ? `<div style="color: var(--muted); font-size: 0.7rem;">${escapeHtml(timeStr)}</div>` : ""}
+          </li>
+        `;
+      }).join("");
     }
 
     function formatTimeLabel(isoStr) {
@@ -1022,10 +1254,16 @@
       return `💾 Reprise au dernier point (maj à ${time})`;
     }
 
-    function saveState() {
+    function saveState(activityMessage = "") {
       state.lastUpdated = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       document.getElementById("saveHint").textContent = formatTimeLabel(state.lastUpdated);
+      if (!isApplyingRemoteState && hasSupabaseConfig()) {
+        pushSharedState();
+        if (activityMessage) {
+          recordRemoteActivity(activityMessage).then(() => refreshNetworkNow());
+        }
+      }
     }
 
     function addLog(text, dateKey = state.activeDateKey) {
@@ -1255,7 +1493,6 @@
           };
         }).filter((ev) => Boolean(ev.dateKey));
 
-        // Fusionne en remplaçant les événements du mois chargé
         const monthPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, "0")}-`;
         const otherMonths = state.calendarEvents.filter((ev) => !ev.dateKey.startsWith(monthPrefix));
         state.calendarEvents = [...otherMonths, ...mapped];
@@ -1370,7 +1607,7 @@
       const realTodayKey = getTodayKey();
       if (state.activeDateKey !== realTodayKey) {
         closeCurrentDayAndStartNext(realTodayKey);
-        saveState();
+        saveState("a clôturé la journée précédente automatiquement.");
         renderAll();
       }
     }
@@ -1393,18 +1630,21 @@
       }
 
       q.count = nextCount;
+      let activityMsg = "";
 
       if (willExceed) {
         const penalty = q.mode === "strict" ? 15 : 5;
         state.score -= penalty;
         addLog(`Dépassement sur ${q.name} (${nextCount}/${limit}) : -${penalty} pts.`);
+        activityMsg = `a dépassé "${q.name}" (${nextCount}/${limit} ${q.unit}, -${penalty} pts).`;
         showToast(`Dépassement sur ${q.name} (-${penalty} pts)`);
       } else {
         addLog(`${q.icon} ${q.name} : ${nextCount}/${limit} ${q.unit}.`);
+        activityMsg = `a ajouté +1 sur "${q.name}" (${nextCount}/${limit} ${q.unit}).`;
         showToast(`${q.icon} ${q.name} : ${nextCount}/${limit}`);
       }
 
-      saveState();
+      saveState(activityMsg);
       updateHeaderAndLogs();
       updateCard(q);
 
@@ -1445,7 +1685,7 @@
       state.editingId = null;
 
       addLog(`Limite mise à jour : ${q.icon} ${q.name} (${q.baseLimit} ${q.unit}/j).`);
-      saveState();
+      saveState(`a modifié la limite "${q.name}" (${q.baseLimit} ${q.unit}/j).`);
       renderAll();
       showToast("Limite mise à jour");
     }
@@ -1456,7 +1696,7 @@
 
       q.debt = 0;
       addLog(`Dette effacée manuellement sur ${q.icon} ${q.name}.`);
-      saveState();
+      saveState(`a effacé la dette sur "${q.name}".`);
       renderAll();
       showToast(`Dette effacée sur ${q.name}`);
     }
@@ -1469,7 +1709,7 @@
       state.quotas = state.quotas.filter((item) => item.id !== id);
       if (state.editingId === id) state.editingId = null;
       addLog(`Limite supprimée : ${q.icon} ${q.name}.`);
-      saveState();
+      saveState(`a supprimé la limite "${q.name}".`);
       renderAll();
       showToast("Limite supprimée");
     }
@@ -1594,8 +1834,10 @@
       document.getElementById("okQuotasValue").textContent = `${okCount}/${state.quotas.length}`;
       document.getElementById("saveHint").textContent = formatTimeLabel(state.lastUpdated);
       updateGcalUi();
+      updateSyncUi();
       renderMonthCalendar();
       renderSelectedDateEvents();
+      renderNetworkActivity();
 
       const logList = document.getElementById("logList");
       logList.innerHTML = state.logs.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("");
@@ -1756,7 +1998,7 @@
             logs: Array.isArray(imported.logs) ? imported.logs : []
           };
           addLog(`Sauvegarde importée depuis ${file.name}.`);
-          saveState();
+          saveState(`a importé une sauvegarde (${file.name}).`);
           renderAll();
           showToast("Sauvegarde restaurée");
         } catch {
@@ -1824,7 +2066,7 @@
       state.formOpen = false;
       formCard.classList.remove("open");
       addLog(`Nouvelle limite ajoutée : ${icon} ${name} (${baseLimit} ${unit}/j).`);
-      saveState();
+      saveState(`a ajouté la limite "${name}" (${baseLimit} ${unit}/j).`);
       renderAll();
       showToast("Nouvelle limite ajoutée");
     });
@@ -1837,8 +2079,10 @@
 
     syncWithMidnight();
     setInterval(syncWithMidnight, 30000);
+    setInterval(refreshNetworkNow, 15000);
 
     renderAll();
+    refreshNetworkNow();
   </script>
 </body>
 </html>
