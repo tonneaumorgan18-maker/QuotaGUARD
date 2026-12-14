@@ -57,10 +57,11 @@
 
     .brand {
       flex: 1;
-      min-width: 240px;
+      min-width: 260px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .brand h1 {
@@ -70,15 +71,51 @@
       gap: 8px;
     }
 
-    .brand p {
+    .discord-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discord-channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .discord-chan-btn {
+      background: var(--surface-2);
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .discord-chan-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border-color: var(--accent);
+    }
+
+    .brand p.discord-message {
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.48;
+      margin-top: 0;
     }
 
     .save-hint {
       display: inline-block;
-      margin-top: 10px;
       align-self: flex-start;
       font-size: 0.78rem;
       color: #7dd3fc;
@@ -123,7 +160,6 @@
       margin-top: 1px;
     }
 
-    /* Nouveau mini-calendrier moderne intégré tout à droite du header */
     .header-cal-box {
       width: 248px;
       background: linear-gradient(160deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.55));
@@ -842,7 +878,25 @@
     <header>
       <div class="brand">
         <h1>🛡️ QuotaGuard</h1>
-        <p id="headerSubtitle">Plafonds quotidiens personnalisables — réinitialisation automatique tous les jours à minuit.</p>
+
+        <div class="discord-box" role="region" aria-label="Salons d'infos">
+          <div class="discord-channels" role="tablist" aria-label="Catégories">
+            <button type="button" class="discord-chan-btn active" id="chanWelcomeBtn" role="tab" aria-selected="true" onclick="selectDiscordChannel('welcome')">
+              <span>✨</span>
+              <span>bienvenu</span>
+            </button>
+            <button type="button" class="discord-chan-btn" id="chanRulesBtn" role="tab" aria-selected="false" onclick="selectDiscordChannel('rules')">
+              <span>📜</span>
+              <span>règle</span>
+            </button>
+            <button type="button" class="discord-chan-btn" id="chanCreatorBtn" role="tab" aria-selected="false" onclick="selectDiscordChannel('creator')">
+              <span>🛠️</span>
+              <span>créateur</span>
+            </button>
+          </div>
+          <p class="discord-message" id="headerSubtitle">Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.</p>
+        </div>
+
         <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
       </div>
 
@@ -862,7 +916,6 @@
           </div>
         </div>
 
-        <!-- Mini-calendrier moderne tout à droite dans le header -->
         <div class="header-cal-box" id="headerCalendarBox" aria-label="Calendrier rapide">
           <div class="hcal-top">
             <span class="hcal-title" id="calMonthTitle">Mois</span>
@@ -1098,6 +1151,7 @@
       viewMonth: new Date().getMonth(),
       activePage: "home",
       activeTab: "today",
+      discordChannel: "welcome",
       historyQuery: "",
       historyFilter: "all",
       formOpen: false,
@@ -1147,6 +1201,7 @@
           viewYear: Number.isInteger(parsed.viewYear) ? parsed.viewYear : today.getFullYear(),
           viewMonth: Number.isInteger(parsed.viewMonth) ? parsed.viewMonth : today.getMonth(),
           activePage: ["home", "profile", "settings"].includes(parsed.activePage) ? parsed.activePage : "home",
+          discordChannel: ["welcome", "rules", "creator"].includes(parsed.discordChannel) ? parsed.discordChannel : "welcome",
           historyQuery: typeof parsed.historyQuery === "string" ? parsed.historyQuery : "",
           historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
           editingId: typeof parsed.editingId === "string" ? parsed.editingId : null,
@@ -1205,6 +1260,46 @@
       element.classList.add(className);
     }
 
+    function selectDiscordChannel(channelKey) {
+      state.discordChannel = ["welcome", "rules", "creator"].includes(channelKey) ? channelKey : "welcome";
+      saveState();
+      renderDiscordChannelBox();
+    }
+
+    function renderDiscordChannelBox() {
+      const chan = state.discordChannel || "welcome";
+      const welcomeBtn = document.getElementById("chanWelcomeBtn");
+      const rulesBtn = document.getElementById("chanRulesBtn");
+      const creatorBtn = document.getElementById("chanCreatorBtn");
+      const subtitleEl = document.getElementById("headerSubtitle");
+
+      if (welcomeBtn) {
+        const isActive = chan === "welcome";
+        welcomeBtn.classList.toggle("active", isActive);
+        welcomeBtn.setAttribute("aria-selected", String(isActive));
+      }
+      if (rulesBtn) {
+        const isActive = chan === "rules";
+        rulesBtn.classList.toggle("active", isActive);
+        rulesBtn.setAttribute("aria-selected", String(isActive));
+      }
+      if (creatorBtn) {
+        const isActive = chan === "creator";
+        creatorBtn.classList.toggle("active", isActive);
+        creatorBtn.setAttribute("aria-selected", String(isActive));
+      }
+
+      if (!subtitleEl) return;
+
+      if (chan === "rules") {
+        subtitleEl.textContent = "📜 Règle : ajoute tes limites, appuie sur +1 à chaque fois. Mode Cool = -5 pts au dépassement ; mode Strict = -15 pts et dette le lendemain. Remise à zéro à minuit.";
+      } else if (chan === "creator") {
+        subtitleEl.textContent = "🛠️ Créateur : projet imaginé et façonné par Fauchex pour garder le contrôle au quotidien en toute simplicité.";
+      } else {
+        subtitleEl.textContent = "Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.";
+      }
+    }
+
     function switchBottomPage(pageName) {
       state.activePage = ["home", "profile", "settings"].includes(pageName) ? pageName : "home";
       if (state.activePage !== "home") {
@@ -1232,14 +1327,7 @@
       document.getElementById("menuProfileBtn").classList.toggle("active", page === "profile");
       document.getElementById("menuSettingsBtn").classList.toggle("active", page === "settings");
 
-      const subtitleEl = document.getElementById("headerSubtitle");
-      if (page === "profile") {
-        subtitleEl.textContent = `${state.profile.name || "Membre"} — ${state.profile.bio || "Profil QuotaGuard"}`;
-      } else if (page === "settings") {
-        subtitleEl.textContent = "Réglages de l'application et gestion de la sauvegarde locale.";
-      } else {
-        subtitleEl.textContent = "Plafonds quotidiens personnalisables — réinitialisation automatique tous les jours à minuit.";
-      }
+      renderDiscordChannelBox();
 
       const calBox = document.getElementById("headerCalendarBox");
       if (calBox) {
