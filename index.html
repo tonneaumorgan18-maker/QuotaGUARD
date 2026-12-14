@@ -536,13 +536,14 @@
       color: var(--muted);
     }
 
-    input, select {
+    input, select, textarea {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 9px 10px;
       font-size: 0.95rem;
+      font-family: inherit;
     }
 
     .quotas-list {
@@ -913,29 +914,113 @@
       transition: width 0.4s ease;
     }
 
+    /* Page Profil : cases et champs blancs */
     .profile-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
     }
 
     .profile-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px 14px;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.14);
     }
 
     .profile-box .k {
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.72rem;
+      color: #475569;
       text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .profile-box .v {
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
       margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .profile-white-panel {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.16);
+    }
+
+    .profile-white-panel label {
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .profile-white-panel input,
+    .profile-white-panel textarea {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .profile-white-panel input:focus,
+    .profile-white-panel textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .thoughts-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .thought-card {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(2, 6, 23, 0.12);
+    }
+
+    .thought-text {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #0f172a;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .thought-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    .thought-delete-btn {
+      background: #f1f5f9;
+      color: #dc2626;
+      border: 1px solid #e2e8f0;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    .thought-delete-btn:hover {
+      background: #fee2e2;
     }
 
     .setting-row {
@@ -1325,41 +1410,60 @@
 
     <section class="page-card" id="profilePage" style="display: none;">
       <h2>👤 Profil</h2>
-      <p class="desc">Personnalise ton identité sur QuotaGuard et retrouve un aperçu de ta progression.</p>
+      <p class="desc">Renseigne ton nom / pseudo, ta date de naissance, ton statut et publie tes pensées du moment.</p>
 
       <div class="profile-summary-grid">
         <div class="profile-box">
-          <div class="k">Pseudo</div>
+          <div class="k">Nom / Pseudo</div>
           <div class="v" id="profileDisplayName">Morgan</div>
         </div>
         <div class="profile-box">
-          <div class="k">Rang actuel</div>
-          <div class="v" id="profileRankValue">Argent</div>
+          <div class="k">Date de naissance</div>
+          <div class="v" id="profileBirthDisplay">Non renseignée</div>
         </div>
         <div class="profile-box">
-          <div class="k">Score</div>
-          <div class="v" id="profileScoreValue">100</div>
+          <div class="k">Statut</div>
+          <div class="v" id="profileStatusDisplay">En pleine forme</div>
         </div>
         <div class="profile-box">
-          <div class="k">Limites suivies</div>
-          <div class="v" id="profileQuotasCount">0</div>
+          <div class="k">Rang & Score</div>
+          <div class="v" id="profileRankScoreValue">Argent · 100 pts</div>
         </div>
       </div>
 
-      <div class="form-grid">
-        <label>
-          Nom / Pseudo
-          <input type="text" id="profileNameInput" placeholder="Ex. Morgan" maxlength="30" />
-        </label>
-        <label>
-          Statut / Objectif court
-          <input type="text" id="profileBioInput" placeholder="Ex. Garder le cap cette semaine" maxlength="80" />
-        </label>
+      <div class="profile-white-panel">
+        <strong style="font-size: 1rem; color: #0f172a;">Informations du profil</strong>
+        <div class="form-grid" style="margin-top: 2px;">
+          <label>
+            Nom / Pseudo
+            <input type="text" id="profileNameInput" placeholder="Ex. Morgan" maxlength="30" />
+          </label>
+          <label>
+            Date de naissance
+            <input type="date" id="profileBirthInput" />
+          </label>
+          <label>
+            Statut
+            <input type="text" id="profileStatusInput" placeholder="Ex. Concentré sur mes objectifs" maxlength="80" />
+          </label>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="saveProfile()">Enregistrer le profil</button>
+          <button class="btn-secondary" onclick="switchBottomPage('home')">Retour à l'accueil</button>
+        </div>
       </div>
 
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <button class="btn-primary" onclick="saveProfile()">Enregistrer le profil</button>
-        <button class="btn-secondary" onclick="switchBottomPage('home')">Retour à l'accueil</button>
+      <div class="profile-white-panel">
+        <strong style="font-size: 1rem; color: #0f172a;">💭 Publier une pensée</strong>
+        <label>
+          Écris ce qui te passe par la tête
+          <textarea id="thoughtInput" rows="3" maxlength="280" placeholder="Ex. Belle journée, j'ai bien respecté mes limites aujourd'hui..."></textarea>
+        </label>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 0.78rem; color: #64748b;" id="thoughtCountLabel">0 pensée publiée</span>
+          <button class="btn-primary" onclick="publishThought()">Publier la pensée</button>
+        </div>
+        <ul class="thoughts-list" id="thoughtsList"></ul>
       </div>
     </section>
 
@@ -1450,7 +1554,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const APP_BUILD_TAG = "2026-12-14-v8";
+    const APP_BUILD_TAG = "2026-12-14-v9";
     const WALLPAPER_LABELS = {
       ocean: "Nuit océan",
       forest: "Forêt apaisée",
@@ -1533,6 +1637,22 @@
       return formatted.charAt(0).toUpperCase() + formatted.slice(1);
     }
 
+    function formatBirthDateWithAge(birthStr) {
+      if (!birthStr) return "Non renseignée";
+      const parts = birthStr.split("-").map(Number);
+      if (parts.length !== 3 || !parts[0]) return "Non renseignée";
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      if (Number.isNaN(dt.getTime())) return "Non renseignée";
+      const formatted = dt.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const now = new Date();
+      let age = now.getFullYear() - dt.getFullYear();
+      const mDiff = now.getMonth() - dt.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && now.getDate() < dt.getDate())) {
+        age -= 1;
+      }
+      return age >= 0 ? `${formatted} (${age} ans)` : formatted;
+    }
+
     const defaultState = {
       score: 100,
       day: 1,
@@ -1550,8 +1670,10 @@
       lastUpdated: null,
       profile: {
         name: "Morgan",
-        bio: "Suivi quotidien de mes limites"
+        birthDate: "",
+        status: "En pleine forme"
       },
+      thoughts: [],
       settings: {
         confirmAdd: true,
         showCalendar: true,
@@ -1592,6 +1714,7 @@
         if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
           mergedSettings.wallpaper = "ocean";
         }
+        const rawProfile = parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {};
         return {
           ...structuredClone(defaultState),
           ...parsed,
@@ -1605,9 +1728,13 @@
           historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
           editingId: typeof parsed.editingId === "string" ? parsed.editingId : null,
           profile: {
-            ...structuredClone(defaultState.profile),
-            ...(parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {})
+            name: typeof rawProfile.name === "string" ? rawProfile.name : defaultState.profile.name,
+            birthDate: typeof rawProfile.birthDate === "string" ? rawProfile.birthDate : "",
+            status: typeof rawProfile.status === "string"
+              ? rawProfile.status
+              : (typeof rawProfile.bio === "string" ? rawProfile.bio : defaultState.profile.status)
           },
+          thoughts: Array.isArray(parsed.thoughts) ? parsed.thoughts : [],
           settings: mergedSettings,
           quotas: Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas),
           history: Array.isArray(parsed.history) ? parsed.history : [],
@@ -1732,6 +1859,64 @@
       }).join("");
     }
 
+    function renderThoughts() {
+      const listEl = document.getElementById("thoughtsList");
+      const countEl = document.getElementById("thoughtCountLabel");
+      if (!listEl || !countEl) return;
+
+      const list = Array.isArray(state.thoughts) ? state.thoughts : [];
+      countEl.textContent = `${list.length} pensée${list.length > 1 ? "s" : ""} publiée${list.length > 1 ? "s" : ""}`;
+
+      if (list.length === 0) {
+        listEl.innerHTML = `<li class="thought-card"><span class="thought-text" style="color: #64748b;">Aucune pensée publiée pour le moment. Écris un message ci-dessus et clique sur "Publier la pensée".</span></li>`;
+        return;
+      }
+
+      listEl.innerHTML = list.map((item) => `
+        <li class="thought-card">
+          <div class="thought-text">${escapeHtml(item.text)}</div>
+          <div class="thought-meta">
+            <span>🕒 ${escapeHtml(item.createdAtLabel || "")}</span>
+            <button type="button" class="thought-delete-btn" onclick="deleteThought('${escapeHtml(item.id)}')">Supprimer</button>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function publishThought() {
+      const inputEl = document.getElementById("thoughtInput");
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) {
+        inputEl.focus();
+        showToast("Écris une pensée avant de publier");
+        return;
+      }
+
+      const now = new Date();
+      const timeLabel = `${formatDateShort(getTodayKey(now))} à ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+
+      state.thoughts.unshift({
+        id: "t_" + Date.now(),
+        text,
+        createdAtLabel: timeLabel
+      });
+      state.thoughts = state.thoughts.slice(0, 50);
+      inputEl.value = "";
+      addLog(`Nouvelle pensée publiée : "${text.slice(0, 45)}${text.length > 45 ? "…" : ""}".`);
+      saveState();
+      renderThoughts();
+      updateHeaderAndLogs();
+      showToast("Pensée publiée");
+    }
+
+    function deleteThought(id) {
+      state.thoughts = state.thoughts.filter((t) => t.id !== id);
+      saveState();
+      renderThoughts();
+      showToast("Pensée supprimée");
+    }
+
     function triggerAnim(element, className) {
       if (!element) return;
       element.classList.remove(className);
@@ -1831,11 +2016,13 @@
       document.getElementById("bottomRankValue").textContent = currentRankName;
 
       const memberName = state.profile.name || "Membre";
+      const memberStatus = state.profile.status || "En pleine forme";
       document.getElementById("headerMemberBadge").textContent = `👋 ${memberName}`;
 
       renderDiscordChannelBox();
       applyWallpaper();
       renderRankPage();
+      renderThoughts();
 
       const calBox = document.getElementById("headerCalendarBox");
       if (calBox) {
@@ -1846,26 +2033,32 @@
       document.getElementById("toggleCalendarBtn").textContent = state.settings.showCalendar ? "Visible" : "Masqué";
 
       document.getElementById("profileDisplayName").textContent = memberName;
-      document.getElementById("profileRankValue").textContent = currentRankName;
-      document.getElementById("profileScoreValue").textContent = state.score;
-      document.getElementById("profileQuotasCount").textContent = state.quotas.length;
+      document.getElementById("profileBirthDisplay").textContent = formatBirthDateWithAge(state.profile.birthDate);
+      document.getElementById("profileStatusDisplay").textContent = memberStatus;
+      document.getElementById("profileRankScoreValue").textContent = `${currentRankName} · ${state.score} pts`;
 
       const nameInput = document.getElementById("profileNameInput");
-      const bioInput = document.getElementById("profileBioInput");
+      const birthInput = document.getElementById("profileBirthInput");
+      const statusInput = document.getElementById("profileStatusInput");
       if (nameInput && document.activeElement !== nameInput) {
         nameInput.value = state.profile.name || "";
       }
-      if (bioInput && document.activeElement !== bioInput) {
-        bioInput.value = state.profile.bio || "";
+      if (birthInput && document.activeElement !== birthInput) {
+        birthInput.value = state.profile.birthDate || "";
+      }
+      if (statusInput && document.activeElement !== statusInput) {
+        statusInput.value = state.profile.status || "";
       }
     }
 
     function saveProfile() {
       const nameVal = (document.getElementById("profileNameInput")?.value || "").trim();
-      const bioVal = (document.getElementById("profileBioInput")?.value || "").trim();
+      const birthVal = (document.getElementById("profileBirthInput")?.value || "").trim();
+      const statusVal = (document.getElementById("profileStatusInput")?.value || "").trim();
       state.profile.name = nameVal || "Membre";
-      state.profile.bio = bioVal || "Suivi quotidien de mes limites";
-      addLog(`Profil mis à jour : ${state.profile.name}.`);
+      state.profile.birthDate = birthVal;
+      state.profile.status = statusVal || "En pleine forme";
+      addLog(`Profil mis à jour : ${state.profile.name} (${state.profile.status}).`);
       saveState();
       renderBottomPages();
       updateHeaderAndLogs();
@@ -2444,15 +2637,20 @@
           if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
             mergedSettings.wallpaper = "ocean";
           }
+          const rawProfile = imported.profile && typeof imported.profile === "object" ? imported.profile : {};
           state = {
             ...structuredClone(defaultState),
             ...imported,
             activeDateKey: imported.activeDateKey || getTodayKey(),
             selectedDateKey: imported.selectedDateKey || imported.activeDateKey || getTodayKey(),
             profile: {
-              ...structuredClone(defaultState.profile),
-              ...(imported.profile && typeof imported.profile === "object" ? imported.profile : {})
+              name: typeof rawProfile.name === "string" ? rawProfile.name : defaultState.profile.name,
+              birthDate: typeof rawProfile.birthDate === "string" ? rawProfile.birthDate : "",
+              status: typeof rawProfile.status === "string"
+                ? rawProfile.status
+                : (typeof rawProfile.bio === "string" ? rawProfile.bio : defaultState.profile.status)
             },
+            thoughts: Array.isArray(imported.thoughts) ? imported.thoughts : [],
             settings: mergedSettings,
             quotas: imported.quotas,
             history: Array.isArray(imported.history) ? imported.history : [],
