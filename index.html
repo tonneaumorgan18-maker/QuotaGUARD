@@ -141,16 +141,9 @@
       margin-top: 0;
     }
 
-    .header-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .save-hint {
       display: inline-block;
+      align-self: flex-start;
       font-size: 0.78rem;
       color: #7dd3fc;
       background: rgba(56, 189, 248, 0.1);
@@ -373,7 +366,7 @@
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       gap: 10px;
       margin-bottom: 20px;
@@ -952,7 +945,7 @@
       <div class="brand">
         <div class="brand-top-row">
           <h1>🛡️ QuotaGuard</h1>
-          <span class="brand-greeting" id="headerMemberBadge">👋 Salut Morgan</span>
+          <span class="brand-greeting" id="headerMemberBadge">👋 Morgan</span>
         </div>
 
         <div class="discord-box" role="region" aria-label="Salons d'infos">
@@ -973,10 +966,7 @@
           <p class="discord-message" id="headerSubtitle">Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.</p>
         </div>
 
-        <div class="header-meta-row">
-          <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
-          <button type="button" class="btn-ghost" onclick="openCreateForm()">➕ Nouvelle limite</button>
-        </div>
+        <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
       </div>
 
       <div class="header-right-cluster">
@@ -1037,9 +1027,6 @@
             <button class="btn-ghost" id="exportJsonBtn" onclick="exportBackup()">⬇️ Exporter</button>
             <button class="btn-ghost" id="importJsonBtn" onclick="triggerImportBackup()">⬆️ Importer</button>
             <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="handleImportFile(event)" />
-          </div>
-          <div class="toolbar-group">
-            <button class="btn-ghost" onclick="resetTodayCounters()">🔄 Remettre les compteurs du jour à 0</button>
           </div>
         </div>
 
@@ -1207,7 +1194,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const APP_BUILD_TAG = "2026-12-14-v4";
+    const APP_BUILD_TAG = "2026-12-14-v5";
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -1398,19 +1385,6 @@
         subtitleEl.textContent = "🛠️ Créateur : imaginé par Fauchex pour garder le cap facilement sans prise de tête.";
       } else {
         subtitleEl.textContent = "Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.";
-      }
-    }
-
-    function openCreateForm() {
-      state.activePage = "home";
-      state.activeTab = "today";
-      state.formOpen = true;
-      saveState();
-      renderAll();
-      const card = document.getElementById("createFormCard");
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        document.getElementById("qName")?.focus();
       }
     }
 
@@ -1698,17 +1672,6 @@
       updateHeaderAndLogs();
       updateCard(q);
       showToast(`-1 sur ${q.name}`);
-    }
-
-    function resetTodayCounters() {
-      if (!window.confirm("Remettre tous les compteurs d'aujourd'hui à 0 ?")) return;
-      state.quotas.forEach((q) => {
-        q.count = 0;
-      });
-      addLog("Compteurs du jour remis à 0.");
-      saveState();
-      renderAll();
-      showToast("Compteurs remis à 0");
     }
 
     function toggleEditQuota(id) {
