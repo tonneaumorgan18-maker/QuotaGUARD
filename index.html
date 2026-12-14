@@ -576,33 +576,17 @@
       box-shadow: 0 1px 0 var(--accent-dark), 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
-    /* Formulaire et cartes de limites en blanc */
     .form-card {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 20px;
       display: none;
-      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.16);
     }
 
     .form-card.open {
       display: block;
-    }
-
-    .form-card label {
-      color: #334155;
-      font-weight: 700;
-    }
-
-    .form-card input,
-    .form-card select,
-    .form-card textarea {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
     }
 
     .templates-row {
@@ -614,9 +598,9 @@
     }
 
     .template-chip {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 11px;
       font-size: 0.76rem;
@@ -626,7 +610,7 @@
 
     .template-chip:hover {
       border-color: var(--accent);
-      background: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
     }
 
     .form-grid {
@@ -660,12 +644,10 @@
     }
 
     .quota-card {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.14);
       transition: border-color 0.25s ease;
     }
 
@@ -679,7 +661,6 @@
     .quota-title {
       font-size: 1.1rem;
       font-weight: 700;
-      color: #0f172a;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -692,36 +673,25 @@
       flex-wrap: wrap;
     }
 
-    .quota-card .btn-ghost {
-      background: #f8fafc;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-    }
-
-    .quota-card .btn-danger-ghost {
-      color: #dc2626;
-    }
-
     .badge {
       font-size: 0.72rem;
       padding: 3px 8px;
       border-radius: 999px;
       font-weight: 600;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
     }
 
     .badge.debt {
       background: rgba(239, 68, 68, 0.15);
-      color: #b91c1c;
+      color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.4);
     }
 
     .quota-counter {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #0f172a;
       margin-top: 10px;
       display: flex;
       justify-content: space-between;
@@ -732,7 +702,7 @@
 
     .progress-wrap {
       height: 12px;
-      background: #e2e8f0;
+      background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
       margin: 10px 0 14px;
@@ -755,9 +725,9 @@
     }
 
     .ctx-chip {
-      background: #f8fafc;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 0.74rem;
@@ -766,17 +736,14 @@
     }
 
     .ctx-chip.active {
-      background: #e0f2fe;
-      color: #0369a1;
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
       border-color: var(--accent);
     }
 
     .ctx-note-input {
       flex: 1;
       min-width: 150px;
-      background: #ffffff !important;
-      color: #0f172a !important;
-      border: 1px solid #cbd5e1 !important;
       padding: 5px 9px !important;
       font-size: 0.78rem !important;
       border-radius: 8px !important;
@@ -805,23 +772,12 @@
     .edit-box {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid #cbd5e1;
+      border-top: 1px solid var(--border);
       display: none;
     }
 
     .edit-box.open {
       display: block;
-    }
-
-    .edit-box label {
-      color: #334155;
-    }
-
-    .edit-box input,
-    .edit-box select {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
     }
 
     @keyframes buttonPress {
@@ -1365,11 +1321,10 @@
     .empty-state {
       text-align: center;
       padding: 36px 16px;
-      background: #ffffff;
-      color: #334155;
-      border: 1px dashed #cbd5e1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
       border-radius: 16px;
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.12);
+      color: var(--muted);
     }
 
     .bottom-menu-frame {
@@ -1477,7 +1432,7 @@
         <div class="brand">
           <div class="brand-top-row">
             <h1>🛡️ QuotaGuard</h1>
-            <span class="brand-greeting" id="headerMemberBadge">👋 Membre</span>
+            <span class="brand-greeting" id="headerMemberBadge">👋 Morgan</span>
           </div>
 
           <div class="discord-box" role="region" aria-label="Salons d'infos">
@@ -1571,30 +1526,30 @@
         </div>
 
         <section class="form-card" id="createFormCard">
-          <strong style="color: #0f172a;">Nouvelle limite du jour</strong>
-          <div class="templates-row" role="group" aria-label="Catégories rapides">
-            <span style="font-size: 0.75rem; color: #475569; font-weight: 700;">Catégories :</span>
-            <button type="button" class="template-chip" onclick="applyQuotaTemplate('🎮', '', '', '', 'strict')">🎮 Écrans / Jeux</button>
-            <button type="button" class="template-chip" onclick="applyQuotaTemplate('🍔', '', '', '', 'cool')">🍔 Snacks / Repas</button>
-            <button type="button" class="template-chip" onclick="applyQuotaTemplate('💶', '', '', '', 'strict')">💶 Dépenses</button>
-            <button type="button" class="template-chip" onclick="applyQuotaTemplate('📱', '', '', '', 'cool')">📱 Temps / Sessions</button>
+          <strong>Créer une nouvelle limite quotidienne</strong>
+          <div class="templates-row" role="group" aria-label="Modèles rapides">
+            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 700;">Modèles :</span>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('🎮', 'Écrans / Jeux', 2, 'h', 'strict')">🎮 Écrans / Jeux</button>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('🍔', 'Snacks / Fast-food', 1, 'fois', 'cool')">🍔 Snacks / Fast-food</button>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('💶', 'Dépenses plaisir', 15, '€', 'strict')">💶 Dépenses plaisir</button>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('📱', 'Réseaux / Vidéos', 45, 'min', 'cool')">📱 Réseaux / Vidéos</button>
           </div>
           <div class="form-grid">
             <label>
               Icône
-              <input type="text" id="qIcon" value="" placeholder="Ex. 🎯" maxlength="4" />
+              <input type="text" id="qIcon" value="🍔" maxlength="4" />
             </label>
             <label>
-              Nom de la limite
-              <input type="text" id="qName" value="" placeholder="Nom de ta limite" required />
+              Nom (ex. Hamburgers)
+              <input type="text" id="qName" placeholder="Ex. Hamburgers" required />
             </label>
             <label>
               Limite max / jour
-              <input type="number" id="qLimit" value="" placeholder="Ex. 1" min="1" max="999" />
+              <input type="number" id="qLimit" value="2" min="1" max="999" />
             </label>
             <label>
               Unité
-              <input type="text" id="qUnit" value="" placeholder="Ex. fois, h, min" />
+              <input type="text" id="qUnit" value="fois" placeholder="fois, min, €..." />
             </label>
             <label>
               Mode
@@ -1620,7 +1575,7 @@
               type="search"
               id="historySearchInput"
               class="search-input"
-              placeholder="🔍 Rechercher une limite ou une date..."
+              placeholder="🔍 Rechercher une limite, une date (ex. Hamburgers, 14/12/2026, décembre)..."
               oninput="updateHistoryFilters(this.value)"
             />
             <button class="btn-danger-ghost" id="clearHistoryFiltersBtn" onclick="clearHistoryFilters()">Effacer filtres</button>
@@ -1678,7 +1633,7 @@
       <div class="profile-summary-grid">
         <div class="profile-box">
           <div class="k">Nom / Pseudo</div>
-          <div class="v" id="profileDisplayName">Membre</div>
+          <div class="v" id="profileDisplayName">Morgan</div>
         </div>
         <div class="profile-box">
           <div class="k">Date de naissance</div>
@@ -1699,7 +1654,7 @@
         <div class="form-grid" style="margin-top: 2px;">
           <label>
             Nom / Pseudo
-            <input type="text" id="profileNameInput" placeholder="Ton nom ou pseudo" maxlength="30" />
+            <input type="text" id="profileNameInput" placeholder="Ex. Morgan" maxlength="30" />
           </label>
           <label>
             Date de naissance
@@ -1707,7 +1662,7 @@
           </label>
           <label>
             Statut
-            <input type="text" id="profileStatusInput" placeholder="Ton statut du moment" maxlength="80" />
+            <input type="text" id="profileStatusInput" placeholder="Ex. Concentré sur mes objectifs" maxlength="80" />
           </label>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1732,7 +1687,7 @@
         </div>
         <label>
           Écris ce qui te passe par la tête
-          <textarea id="thoughtInput" rows="3" maxlength="280" placeholder="Écris ta pensée ici..."></textarea>
+          <textarea id="thoughtInput" rows="3" maxlength="280" placeholder="Ex. Belle journée, j'ai bien respecté mes limites aujourd'hui..."></textarea>
         </label>
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
           <span style="font-size: 0.78rem; color: #64748b;" id="thoughtCountLabel">0 pensée publiée</span>
@@ -1860,8 +1815,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const PER_USER_STORAGE_PREFIX = "quotaguard_user_";
-    const APP_BUILD_TAG = "2026-12-14-v12";
+    const APP_BUILD_TAG = "2026-12-14-v11";
     const WALLPAPER_LABELS = {
       ocean: "Nuit océan",
       forest: "Forêt apaisée",
@@ -1971,117 +1925,43 @@
       return age >= 0 ? `${formatted} (${age} ans)` : formatted;
     }
 
-    function createBlankUserState(ownerId = "local_guest", displayName = "Membre") {
-      return {
-        ownerId,
-        score: 100,
-        day: 1,
-        activeDateKey: getTodayKey(),
-        selectedDateKey: getTodayKey(),
-        viewYear: new Date().getFullYear(),
-        viewMonth: new Date().getMonth(),
-        activePage: "home",
-        activeTab: "today",
-        discordChannel: "welcome",
-        historyQuery: "",
-        historyFilter: "all",
-        thoughtQuery: "",
-        thoughtFilter: "all",
-        formOpen: false,
-        editingId: null,
-        lastUpdated: null,
-        profile: {
-          name: displayName,
-          birthDate: "",
-          status: ""
-        },
-        thoughts: [],
-        settings: {
-          confirmAdd: true,
-          showCalendar: true,
-          showJournal: true,
-          compactMode: false,
-          wallpaper: "ocean"
-        },
-        quotas: [],
-        history: [],
-        logs: [`${formatDateShort(getTodayKey())} — Espace prêt pour ${displayName}. Ajoute ta première limite du jour.`]
-      };
-    }
-
-    function normalizeUserState(parsed, ownerId = "local_guest", displayName = "Membre") {
-      const base = createBlankUserState(ownerId, displayName);
-      if (!parsed || typeof parsed !== "object") return base;
-      const today = new Date();
-      const mergedSettings = {
-        ...base.settings,
-        ...(parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {})
-      };
-      if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
-        mergedSettings.wallpaper = "ocean";
-      }
-      const rawProfile = parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {};
-      const rawQuotas = Array.isArray(parsed.quotas) ? parsed.quotas : [];
-      return {
-        ...base,
-        ...parsed,
-        ownerId,
-        activeDateKey: parsed.activeDateKey || getTodayKey(),
-        selectedDateKey: parsed.selectedDateKey || parsed.activeDateKey || getTodayKey(),
-        viewYear: Number.isInteger(parsed.viewYear) ? parsed.viewYear : today.getFullYear(),
-        viewMonth: Number.isInteger(parsed.viewMonth) ? parsed.viewMonth : today.getMonth(),
-        activePage: ["home", "rank", "profile", "settings"].includes(parsed.activePage) ? parsed.activePage : "home",
-        discordChannel: ["welcome", "rules", "creator"].includes(parsed.discordChannel) ? parsed.discordChannel : "welcome",
-        historyQuery: typeof parsed.historyQuery === "string" ? parsed.historyQuery : "",
-        historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
-        thoughtQuery: typeof parsed.thoughtQuery === "string" ? parsed.thoughtQuery : "",
-        thoughtFilter: ["all", "pinned"].includes(parsed.thoughtFilter) ? parsed.thoughtFilter : "all",
-        editingId: typeof parsed.editingId === "string" ? parsed.editingId : null,
-        profile: {
-          name: typeof rawProfile.name === "string" && rawProfile.name.trim() ? rawProfile.name : displayName,
-          birthDate: typeof rawProfile.birthDate === "string" ? rawProfile.birthDate : "",
-          status: typeof rawProfile.status === "string" ? rawProfile.status : ""
-        },
-        thoughts: Array.isArray(parsed.thoughts) ? parsed.thoughts : [],
-        settings: mergedSettings,
-        quotas: rawQuotas.map((q) => ({
-          ...q,
-          contextTag: typeof q.contextTag === "string" ? q.contextTag : "",
-          contextNote: typeof q.contextNote === "string" ? q.contextNote : ""
-        })),
-        history: Array.isArray(parsed.history) ? parsed.history : [],
-        logs: Array.isArray(parsed.logs) ? parsed.logs : base.logs
-      };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createBlankUserState("local_guest", "Membre");
-        const parsed = JSON.parse(raw);
-        return normalizeUserState(parsed, parsed.ownerId || "local_guest", parsed.profile?.name || "Membre");
-      } catch {
-        return createBlankUserState("local_guest", "Membre");
-      }
-    }
-
-    function saveUserBucket(ownerId, dataObj) {
-      if (!ownerId) return;
-      try {
-        localStorage.setItem(`${PER_USER_STORAGE_PREFIX}${ownerId}`, JSON.stringify(dataObj));
-      } catch {}
-    }
-
-    function loadUserBucket(ownerId, displayName = "Membre") {
-      if (!ownerId) return createBlankUserState("local_guest", displayName);
-      try {
-        const raw = localStorage.getItem(`${PER_USER_STORAGE_PREFIX}${ownerId}`);
-        if (!raw) return createBlankUserState(ownerId, displayName);
-        return normalizeUserState(JSON.parse(raw), ownerId, displayName);
-      } catch {
-        return createBlankUserState(ownerId, displayName);
-      }
-    }
+    const defaultState = {
+      score: 100,
+      day: 1,
+      activeDateKey: getTodayKey(),
+      selectedDateKey: getTodayKey(),
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth(),
+      activePage: "home",
+      activeTab: "today",
+      discordChannel: "welcome",
+      historyQuery: "",
+      historyFilter: "all",
+      thoughtQuery: "",
+      thoughtFilter: "all",
+      formOpen: false,
+      editingId: null,
+      lastUpdated: null,
+      profile: {
+        name: "Morgan",
+        birthDate: "",
+        status: "En pleine forme"
+      },
+      thoughts: [],
+      settings: {
+        confirmAdd: true,
+        showCalendar: true,
+        showJournal: true,
+        compactMode: false,
+        wallpaper: "ocean"
+      },
+      quotas: [
+        { id: "q1", icon: "🍔", name: "Hamburgers", baseLimit: 2, debt: 0, count: 0, unit: "fois", mode: "cool", contextTag: "tranquille", contextNote: "" },
+        { id: "q2", icon: "🎮", name: "Jeux vidéo", baseLimit: 1, debt: 0, count: 0, unit: "session", mode: "strict", contextTag: "court", contextNote: "" }
+      ],
+      history: [],
+      logs: [`${formatDateShort(getTodayKey())} — Bienvenue sur QuotaGuard ! Ajoute tes limites et suis ta journée.`]
+    };
 
     let state = loadState();
     let toastTimer = null;
@@ -2097,6 +1977,57 @@
       }, 2400);
     }
 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        const today = new Date();
+        const mergedSettings = {
+          ...structuredClone(defaultState.settings),
+          ...(parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {})
+        };
+        if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
+          mergedSettings.wallpaper = "ocean";
+        }
+        const rawProfile = parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {};
+        const rawQuotas = Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          activeDateKey: parsed.activeDateKey || getTodayKey(),
+          selectedDateKey: parsed.selectedDateKey || parsed.activeDateKey || getTodayKey(),
+          viewYear: Number.isInteger(parsed.viewYear) ? parsed.viewYear : today.getFullYear(),
+          viewMonth: Number.isInteger(parsed.viewMonth) ? parsed.viewMonth : today.getMonth(),
+          activePage: ["home", "rank", "profile", "settings"].includes(parsed.activePage) ? parsed.activePage : "home",
+          discordChannel: ["welcome", "rules", "creator"].includes(parsed.discordChannel) ? parsed.discordChannel : "welcome",
+          historyQuery: typeof parsed.historyQuery === "string" ? parsed.historyQuery : "",
+          historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
+          thoughtQuery: typeof parsed.thoughtQuery === "string" ? parsed.thoughtQuery : "",
+          thoughtFilter: ["all", "pinned"].includes(parsed.thoughtFilter) ? parsed.thoughtFilter : "all",
+          editingId: typeof parsed.editingId === "string" ? parsed.editingId : null,
+          profile: {
+            name: typeof rawProfile.name === "string" ? rawProfile.name : defaultState.profile.name,
+            birthDate: typeof rawProfile.birthDate === "string" ? rawProfile.birthDate : "",
+            status: typeof rawProfile.status === "string"
+              ? rawProfile.status
+              : (typeof rawProfile.bio === "string" ? rawProfile.bio : defaultState.profile.status)
+          },
+          thoughts: Array.isArray(parsed.thoughts) ? parsed.thoughts : [],
+          settings: mergedSettings,
+          quotas: rawQuotas.map((q) => ({
+            ...q,
+            contextTag: typeof q.contextTag === "string" ? q.contextTag : "",
+            contextNote: typeof q.contextNote === "string" ? q.contextNote : ""
+          })),
+          history: Array.isArray(parsed.history) ? parsed.history : [],
+          logs: Array.isArray(parsed.logs) ? parsed.logs : structuredClone(defaultState.logs)
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
     function formatTimeLabel(isoStr) {
       if (!isoStr) return "💾 Sauvegarde active — reprise au dernier point";
       const d = new Date(isoStr);
@@ -2107,27 +2038,11 @@
 
     function saveState() {
       state.lastUpdated = new Date().toISOString();
-      const serialized = JSON.stringify(state);
-      localStorage.setItem(STORAGE_KEY, serialized);
-      if (state.ownerId) {
-        saveUserBucket(state.ownerId, state);
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       document.getElementById("saveHint").textContent = formatTimeLabel(state.lastUpdated);
       if (typeof window.onQuotaGuardStateSaved === "function") {
         window.onQuotaGuardStateSaved();
       }
-    }
-
-    function switchToUserSession(ownerId, displayName, cloudData = null) {
-      if (state.ownerId) {
-        saveUserBucket(state.ownerId, state);
-      }
-      const localBucket = loadUserBucket(ownerId, displayName);
-      const sourceData = cloudData || localBucket;
-      state = normalizeUserState(sourceData, ownerId, displayName);
-      saveState();
-      syncWithMidnight();
-      renderAll();
     }
 
     function addLog(text, dateKey = state.activeDateKey) {
@@ -2385,12 +2300,12 @@
 
     function applyQuotaTemplate(icon, name, limit, unit, mode) {
       document.getElementById("qIcon").value = icon;
-      if (name) document.getElementById("qName").value = name;
-      if (limit !== "") document.getElementById("qLimit").value = limit;
-      if (unit) document.getElementById("qUnit").value = unit;
+      document.getElementById("qName").value = name;
+      document.getElementById("qLimit").value = limit;
+      document.getElementById("qUnit").value = unit;
       document.getElementById("qMode").value = mode;
       document.getElementById("qName").focus();
-      showToast("Icône et mode sélectionnés");
+      showToast(`Modèle "${name}" chargé`);
     }
 
     function triggerAnim(element, className) {
@@ -2493,7 +2408,7 @@
       document.getElementById("bottomRankValue").textContent = currentRankName;
 
       const memberName = state.profile.name || "Membre";
-      const memberStatus = state.profile.status || "Non renseigné";
+      const memberStatus = state.profile.status || "En pleine forme";
       document.getElementById("headerMemberBadge").textContent = `👋 ${memberName}`;
 
       renderDiscordChannelBox();
@@ -2542,8 +2457,8 @@
       const statusVal = (document.getElementById("profileStatusInput")?.value || "").trim();
       state.profile.name = nameVal || "Membre";
       state.profile.birthDate = birthVal;
-      state.profile.status = statusVal;
-      addLog(`Profil mis à jour : ${state.profile.name}.`);
+      state.profile.status = statusVal || "En pleine forme";
+      addLog(`Profil mis à jour : ${state.profile.name} (${state.profile.status}).`);
       saveState();
       renderBottomPages();
       updateHeaderAndLogs();
@@ -2579,15 +2494,12 @@
     }
 
     function resetAllLocalData() {
-      if (!window.confirm("Effacer toutes les données de cet utilisateur et repartir sur une page vierge ?")) return;
-      const currentOwner = state.ownerId || "local_guest";
-      const currentName = state.profile.name || "Membre";
+      if (!window.confirm("Effacer toutes les données locales et réinitialiser QuotaGuard ?")) return;
       localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(`${PER_USER_STORAGE_PREFIX}${currentOwner}`);
-      state = createBlankUserState(currentOwner, currentName);
+      state = structuredClone(defaultState);
       saveState();
       renderAll();
-      showToast("Espace réinitialisé");
+      showToast("Données réinitialisées");
     }
 
     function changeCalendarMonth(delta) {
@@ -2814,9 +2726,9 @@
       }
 
       q.name = nextName;
-      q.icon = (iconEl?.value || "").trim() || "";
+      q.icon = (iconEl?.value || "").trim() || "🎯";
       q.baseLimit = Math.max(1, parseInt(limitEl?.value, 10) || 1);
-      q.unit = (unitEl?.value || "").trim() || "";
+      q.unit = (unitEl?.value || "").trim() || "fois";
       q.mode = modeEl?.value === "strict" ? "strict" : "cool";
       state.editingId = null;
 
@@ -2953,7 +2865,7 @@
               const label = it.exceeded ? "Dépassée" : "Respectée";
               return `
                 <li class="history-item">
-                  <span>${escapeHtml(it.icon)} <strong>${escapeHtml(it.name)}</strong></span>
+                  <span>${it.icon} <strong>${escapeHtml(it.name)}</strong></span>
                   <span style="color: ${color}; font-weight: 700;">${it.count} / ${it.limit} ${escapeHtml(it.unit)} (${label})</span>
                 </li>
               `;
@@ -3007,8 +2919,7 @@
         statusText = "Plafond atteint";
       }
 
-      const unitSuffix = q.unit ? ` ${q.unit}` : "";
-      cardEl.querySelector(".count-text").textContent = `${q.count} / ${limit}${unitSuffix}`;
+      cardEl.querySelector(".count-text").textContent = `${q.count} / ${limit} ${q.unit}`;
       const statusEl = cardEl.querySelector(".status-text");
       statusEl.textContent = statusText;
       statusEl.style.color = barColor;
@@ -3021,11 +2932,11 @@
     function renderQuotas() {
       const container = document.getElementById("quotasContainer");
       if (state.quotas.length === 0) {
-        container.innerHTML = `<div class="empty-state">Aucune limite du jour pour <strong>${escapeHtml(state.profile.name || "cet utilisateur")}</strong>. Clique sur <strong>+</strong> pour créer ta première limite du jour.</div>`;
+        container.innerHTML = `<div class="empty-state">Aucune limite active. Clique sur le bouton <strong>+</strong> en bas à droite pour commencer.</div>`;
         return;
       }
 
-      container.innerHTML = state.quotas.map((q, idx) => {
+      container.innerHTML = state.quotas.map((q) => {
         const isEditing = state.editingId === q.id;
         const ctxButtons = CONTEXT_TAGS.map((tag) => {
           const isActive = q.contextTag === tag.id;
@@ -3036,8 +2947,7 @@
           <article class="quota-card" id="card-${q.id}">
             <div class="quota-top">
               <div class="quota-title">
-                ${idx === 0 ? `<span class="badge">1re limite · ${escapeHtml(state.profile.name || "Utilisateur")}</span>` : ""}
-                <span>${q.icon ? `${escapeHtml(q.icon)} ` : ""}${escapeHtml(q.name)}</span>
+                <span>${q.icon} ${escapeHtml(q.name)}</span>
                 <span class="badge">${q.mode === "strict" ? "Strict" : "Cool"}</span>
                 ${q.debt > 0 ? `<span class="badge debt">Dette : -${q.debt}</span>` : ""}
               </div>
@@ -3062,7 +2972,7 @@
                 type="text"
                 class="ctx-note-input"
                 value="${escapeHtml(q.contextNote || "")}"
-                placeholder="Note rapide..."
+                placeholder="Note rapide (optionnel)..."
                 maxlength="60"
                 oninput="setQuotaContextNote('${q.id}', this.value)"
               />
@@ -3155,9 +3065,36 @@
             showToast("Fichier de sauvegarde invalide");
             return;
           }
-          const ownerId = state.ownerId || imported.ownerId || "local_guest";
-          const displayName = imported.profile?.name || state.profile.name || "Membre";
-          state = normalizeUserState(imported, ownerId, displayName);
+          const mergedSettings = {
+            ...structuredClone(defaultState.settings),
+            ...(imported.settings && typeof imported.settings === "object" ? imported.settings : {})
+          };
+          if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
+            mergedSettings.wallpaper = "ocean";
+          }
+          const rawProfile = imported.profile && typeof imported.profile === "object" ? imported.profile : {};
+          state = {
+            ...structuredClone(defaultState),
+            ...imported,
+            activeDateKey: imported.activeDateKey || getTodayKey(),
+            selectedDateKey: imported.selectedDateKey || imported.activeDateKey || getTodayKey(),
+            profile: {
+              name: typeof rawProfile.name === "string" ? rawProfile.name : defaultState.profile.name,
+              birthDate: typeof rawProfile.birthDate === "string" ? rawProfile.birthDate : "",
+              status: typeof rawProfile.status === "string"
+                ? rawProfile.status
+                : (typeof rawProfile.bio === "string" ? rawProfile.bio : defaultState.profile.status)
+            },
+            thoughts: Array.isArray(imported.thoughts) ? imported.thoughts : [],
+            settings: mergedSettings,
+            quotas: imported.quotas.map((q) => ({
+              ...q,
+              contextTag: typeof q.contextTag === "string" ? q.contextTag : "",
+              contextNote: typeof q.contextNote === "string" ? q.contextNote : ""
+            })),
+            history: Array.isArray(imported.history) ? imported.history : [],
+            logs: Array.isArray(imported.logs) ? imported.logs : []
+          };
           addLog(`Sauvegarde importée depuis ${file.name}.`);
           saveState();
           renderAll();
@@ -3207,13 +3144,13 @@
         return;
       }
 
-      const icon = document.getElementById("qIcon").value.trim() || "";
+      const icon = document.getElementById("qIcon").value.trim() || "🎯";
       const baseLimit = Math.max(1, parseInt(document.getElementById("qLimit").value, 10) || 1);
-      const unit = document.getElementById("qUnit").value.trim() || "";
+      const unit = document.getElementById("qUnit").value.trim() || "fois";
       const mode = document.getElementById("qMode").value;
 
       state.quotas.push({
-        id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        id: "q_" + Date.now(),
         icon,
         name,
         baseLimit,
@@ -3225,16 +3162,13 @@
         contextNote: ""
       });
 
-      document.getElementById("qIcon").value = "";
       nameInput.value = "";
-      document.getElementById("qLimit").value = "";
-      document.getElementById("qUnit").value = "";
       state.formOpen = false;
       formCard.classList.remove("open");
-      addLog(`Nouvelle limite ajoutée : ${icon ? icon + " " : ""}${name} (${baseLimit}${unit ? " " + unit : ""}/j).`);
+      addLog(`Nouvelle limite ajoutée : ${icon} ${name} (${baseLimit} ${unit}/j).`);
       saveState();
       renderAll();
-      showToast("Limite ajoutée");
+      showToast("Nouvelle limite ajoutée");
     });
 
     if ("serviceWorker" in navigator) {
@@ -3264,6 +3198,7 @@
       setDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    // Remplace ces valeurs par celles de ta console Firebase (Paramètres du projet)
     const firebaseConfig = {
       apiKey: "TA_CLE_API",
       authDomain: "TON_PROJET.firebaseapp.com",
@@ -3297,7 +3232,7 @@
             {
               updatedAt: new Date().toISOString(),
               email: user.email || "",
-              data: { ...state, ownerId: user.uid }
+              data: state
             },
             { merge: true }
           );
@@ -3341,7 +3276,6 @@
           if (userLabel) userLabel.textContent = "☁️ Hors ligne (local uniquement)";
           if (signInBtn) signInBtn.style.display = "inline-flex";
           if (signOutBtn) signOutBtn.style.display = "none";
-          switchToUserSession("local_guest", "Membre");
           return;
         }
 
@@ -3349,24 +3283,39 @@
         if (signOutBtn) signOutBtn.style.display = "inline-flex";
         if (userLabel) userLabel.textContent = `☁️ Chargement (${user.displayName || user.email})...`;
 
-        const displayName = user.displayName || user.email || "Membre";
-
         try {
           const snap = await getDoc(doc(db, "quotaguard_users", user.uid));
           if (snap.exists() && snap.data()?.data) {
-            switchToUserSession(user.uid, displayName, snap.data().data);
+            const cloudData = snap.data().data;
+            state = {
+              ...structuredClone(defaultState),
+              ...cloudData,
+              profile: {
+                ...structuredClone(defaultState.profile),
+                ...(cloudData.profile || {}),
+                name: cloudData.profile?.name || user.displayName || defaultState.profile.name
+              },
+              settings: {
+                ...structuredClone(defaultState.settings),
+                ...(cloudData.settings || {})
+              }
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            if (typeof renderAll === "function") renderAll();
             if (typeof showToast === "function") showToast("Données Google chargées");
           } else {
-            switchToUserSession(user.uid, displayName, null);
+            if (!state.profile.name && user.displayName) {
+              state.profile.name = user.displayName;
+            }
             await pushStateToCloud(user);
+            if (typeof renderAll === "function") renderAll();
           }
           if (userLabel) {
-            userLabel.textContent = `☁️ Connecté : ${displayName}`;
+            userLabel.textContent = `☁️ Connecté : ${user.displayName || user.email}`;
           }
         } catch {
-          switchToUserSession(user.uid, displayName, null);
           if (userLabel) {
-            userLabel.textContent = `☁️ Connecté (${displayName}) — mode local`;
+            userLabel.textContent = `☁️ Connecté (${user.displayName || user.email}) — mode local`;
           }
         }
       });
