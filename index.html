@@ -10,6 +10,8 @@
   <style>
     :root {
       --bg: #0f172a;
+      --bg-glow-1: rgba(56, 189, 248, 0.14);
+      --bg-glow-2: rgba(34, 197, 94, 0.06);
       --surface: #1e293b;
       --surface-2: #273549;
       --text: #f8fafc;
@@ -23,6 +25,46 @@
       --accent-dark: #0284c7;
     }
 
+    body[data-wallpaper="forest"] {
+      --bg: #0b1915;
+      --bg-glow-1: rgba(52, 211, 153, 0.13);
+      --bg-glow-2: rgba(45, 212, 191, 0.07);
+      --surface: #132822;
+      --surface-2: #1b362e;
+      --border: #26483e;
+      --muted: #94b3a8;
+    }
+
+    body[data-wallpaper="sunset"] {
+      --bg: #171216;
+      --bg-glow-1: rgba(245, 158, 11, 0.12);
+      --bg-glow-2: rgba(251, 146, 60, 0.06);
+      --surface: #251d23;
+      --surface-2: #32272f;
+      --border: #453540;
+      --muted: #b3a1ad;
+    }
+
+    body[data-wallpaper="violet"] {
+      --bg: #111024;
+      --bg-glow-1: rgba(167, 139, 250, 0.14);
+      --bg-glow-2: rgba(56, 189, 248, 0.06);
+      --surface: #1c1a38;
+      --surface-2: #26234a;
+      --border: #373266;
+      --muted: #a4a0c9;
+    }
+
+    body[data-wallpaper="slate"] {
+      --bg: #111318;
+      --bg-glow-1: rgba(148, 163, 184, 0.05);
+      --bg-glow-2: rgba(148, 163, 184, 0.03);
+      --surface: #1b1f27;
+      --surface-2: #242a35;
+      --border: #323a49;
+      --muted: #9ca3af;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -32,12 +74,13 @@
 
     body {
       background:
-        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
-        radial-gradient(circle at 10% 15%, rgba(34, 197, 94, 0.06), transparent 38%),
+        radial-gradient(circle at 85% 0%, var(--bg-glow-1), transparent 44%),
+        radial-gradient(circle at 10% 15%, var(--bg-glow-2), transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 24px 16px 118px;
+      transition: background 0.3s ease, color 0.2s ease;
     }
 
     .container {
@@ -806,6 +849,43 @@
       color: var(--muted);
     }
 
+    .wallpaper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .wallpaper-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .wallpaper-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+    }
+
+    .wallpaper-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
     .log-box {
       margin-top: 24px;
       background: var(--surface);
@@ -939,7 +1019,7 @@
     }
   </style>
 </head>
-<body>
+<body data-wallpaper="ocean">
   <div class="container">
     <header>
       <div class="brand">
@@ -1142,7 +1222,36 @@
 
     <section class="page-card" id="settingsPage" style="display: none;">
       <h2>⚙️ Paramètres</h2>
-      <p class="desc">Ajuste le comportement de l'application et la gestion de tes données locales.</p>
+      <p class="desc">Ajuste le comportement de l'application, le fond d'écran et la gestion de tes données locales.</p>
+
+      <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+        <div>
+          <strong>Fond d'écran</strong>
+          <span>Choisis une ambiance douce pour les yeux et lisible pour tes limites quotidiennes.</span>
+        </div>
+        <div class="wallpaper-grid" role="group" aria-label="Choix du fond d'écran">
+          <button type="button" class="wallpaper-btn active" id="wp-ocean" onclick="setWallpaper('ocean')">
+            <span class="wallpaper-swatch" style="background: linear-gradient(135deg, #0f172a, #38bdf8);"></span>
+            <span>Nuit océan</span>
+          </button>
+          <button type="button" class="wallpaper-btn" id="wp-forest" onclick="setWallpaper('forest')">
+            <span class="wallpaper-swatch" style="background: linear-gradient(135deg, #0b1915, #34d399);"></span>
+            <span>Forêt apaisée</span>
+          </button>
+          <button type="button" class="wallpaper-btn" id="wp-sunset" onclick="setWallpaper('sunset')">
+            <span class="wallpaper-swatch" style="background: linear-gradient(135deg, #171216, #f59e0b);"></span>
+            <span>Crépuscule doux</span>
+          </button>
+          <button type="button" class="wallpaper-btn" id="wp-violet" onclick="setWallpaper('violet')">
+            <span class="wallpaper-swatch" style="background: linear-gradient(135deg, #111024, #a78bfa);"></span>
+            <span>Brume violette</span>
+          </button>
+          <button type="button" class="wallpaper-btn" id="wp-slate" onclick="setWallpaper('slate')">
+            <span class="wallpaper-swatch" style="background: linear-gradient(135deg, #111318, #475569);"></span>
+            <span>Ardoise mate</span>
+          </button>
+        </div>
+      </div>
 
       <div class="setting-row">
         <div>
@@ -1194,7 +1303,14 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const APP_BUILD_TAG = "2026-12-14-v5";
+    const APP_BUILD_TAG = "2026-12-14-v6";
+    const WALLPAPER_LABELS = {
+      ocean: "Nuit océan",
+      forest: "Forêt apaisée",
+      sunset: "Crépuscule doux",
+      violet: "Brume violette",
+      slate: "Ardoise mate"
+    };
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -1243,7 +1359,8 @@
       },
       settings: {
         confirmAdd: true,
-        showCalendar: true
+        showCalendar: true,
+        wallpaper: "ocean"
       },
       quotas: [
         { id: "q1", icon: "🍔", name: "Hamburgers", baseLimit: 2, debt: 0, count: 0, unit: "fois", mode: "cool" },
@@ -1273,6 +1390,13 @@
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const today = new Date();
+        const mergedSettings = {
+          ...structuredClone(defaultState.settings),
+          ...(parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {})
+        };
+        if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
+          mergedSettings.wallpaper = "ocean";
+        }
         return {
           ...structuredClone(defaultState),
           ...parsed,
@@ -1289,10 +1413,7 @@
             ...structuredClone(defaultState.profile),
             ...(parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {})
           },
-          settings: {
-            ...structuredClone(defaultState.settings),
-            ...(parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {})
-          },
+          settings: mergedSettings,
           quotas: Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas),
           history: Array.isArray(parsed.history) ? parsed.history : [],
           logs: Array.isArray(parsed.logs) ? parsed.logs : structuredClone(defaultState.logs)
@@ -1346,6 +1467,25 @@
       element.classList.remove(className);
       void element.offsetWidth;
       element.classList.add(className);
+    }
+
+    function applyWallpaper() {
+      const wp = Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, state.settings.wallpaper)
+        ? state.settings.wallpaper
+        : "ocean";
+      document.body.setAttribute("data-wallpaper", wp);
+      Object.keys(WALLPAPER_LABELS).forEach((key) => {
+        const btn = document.getElementById(`wp-${key}`);
+        if (btn) btn.classList.toggle("active", key === wp);
+      });
+    }
+
+    function setWallpaper(wpKey) {
+      if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, wpKey)) return;
+      state.settings.wallpaper = wpKey;
+      applyWallpaper();
+      saveState();
+      showToast(`Fond d'écran : ${WALLPAPER_LABELS[wpKey]}`);
     }
 
     function selectDiscordChannel(channelKey) {
@@ -1419,6 +1559,7 @@
       document.getElementById("headerMemberBadge").textContent = `👋 ${memberName}`;
 
       renderDiscordChannelBox();
+      applyWallpaper();
 
       const calBox = document.getElementById("headerCalendarBox");
       if (calBox) {
@@ -2018,6 +2159,13 @@
             showToast("Fichier de sauvegarde invalide");
             return;
           }
+          const mergedSettings = {
+            ...structuredClone(defaultState.settings),
+            ...(imported.settings && typeof imported.settings === "object" ? imported.settings : {})
+          };
+          if (!Object.prototype.hasOwnProperty.call(WALLPAPER_LABELS, mergedSettings.wallpaper)) {
+            mergedSettings.wallpaper = "ocean";
+          }
           state = {
             ...structuredClone(defaultState),
             ...imported,
@@ -2027,10 +2175,7 @@
               ...structuredClone(defaultState.profile),
               ...(imported.profile && typeof imported.profile === "object" ? imported.profile : {})
             },
-            settings: {
-              ...structuredClone(defaultState.settings),
-              ...(imported.settings && typeof imported.settings === "object" ? imported.settings : {})
-            },
+            settings: mergedSettings,
             quotas: imported.quotas,
             history: Array.isArray(imported.history) ? imported.history : [],
             logs: Array.isArray(imported.logs) ? imported.logs : []
