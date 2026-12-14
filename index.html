@@ -510,7 +510,7 @@
     <header>
       <div class="brand">
         <h1>🛡️ QuotaGuard</h1>
-        <p>Plafonds quotidiens personnalisables — réinitialisation automatique à minuit.</p>
+        <p>Plafonds quotidiens personnalisables — réinitialisation automatique tous les jours à minuit.</p>
         <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
       </div>
       <div class="stats-bar">
@@ -536,10 +536,7 @@
 
     <div id="todayView">
       <div class="toolbar">
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn-secondary" id="nextDayBtn">🌙 Terminer la journée</button>
-          <button class="btn-danger-ghost" id="resetAllBtn">Réinitialiser</button>
-        </div>
+        <button class="btn-danger-ghost" id="resetAllBtn">Réinitialiser</button>
       </div>
 
       <section class="form-card" id="createFormCard">
@@ -585,7 +582,7 @@
             type="search"
             id="historySearchInput"
             class="search-input"
-            placeholder="🔍 Rechercher une limite, une date (ex. Hamburgers, 13/12/2026, décembre)..."
+            placeholder="🔍 Rechercher une limite, une date (ex. Hamburgers, 14/12/2026, décembre)..."
             oninput="updateHistoryFilters(this.value)"
           />
           <button class="btn-danger-ghost" id="clearHistoryFiltersBtn" onclick="clearHistoryFilters()">Effacer</button>
@@ -653,7 +650,7 @@
         { id: "q2", icon: "🎮", name: "Jeux vidéo", baseLimit: 1, debt: 0, count: 0, unit: "session", mode: "strict" }
       ],
       history: [],
-      logs: [`${formatDateShort(getTodayKey())} — Bienvenue sur QuotaGuard ! Ajoute tes limites et teste la journée.`]
+      logs: [`${formatDateShort(getTodayKey())} — Bienvenue sur QuotaGuard ! Ajoute tes limites et suis ta journée.`]
     };
 
     let state = loadState();
@@ -716,7 +713,7 @@
       element.classList.add(className);
     }
 
-    function closeCurrentDayAndStartNext(nextDateKey, reasonText) {
+    function closeCurrentDayAndStartNext(nextDateKey) {
       let bonus = 0;
       const finishedDateKey = state.activeDateKey;
 
@@ -760,13 +757,13 @@
 
       state.day += 1;
       state.activeDateKey = nextDateKey;
-      addLog(`${reasonText} (${formatDateShort(finishedDateKey)}) — compteurs remis à 0, +${bonus} pts.`, nextDateKey);
+      addLog(`Minuit passé (${formatDateShort(finishedDateKey)}) — compteurs remis à 0, +${bonus} pts.`, nextDateKey);
     }
 
     function syncWithMidnight() {
       const realTodayKey = getTodayKey();
       if (state.activeDateKey !== realTodayKey) {
-        closeCurrentDayAndStartNext(realTodayKey, "Minuit passé");
+        closeCurrentDayAndStartNext(realTodayKey);
         saveState();
         renderAll();
       }
@@ -812,14 +809,6 @@
 
     function deleteQuota(id) {
       state.quotas = state.quotas.filter((q) => q.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function endDayManual() {
-      const currentDt = parseDateKey(state.activeDateKey);
-      const nextDt = new Date(currentDt.getFullYear(), currentDt.getMonth(), currentDt.getDate() + 1);
-      closeCurrentDayAndStartNext(getTodayKey(nextDt), "Fin de journée");
       saveState();
       renderAll();
     }
@@ -875,7 +864,7 @@
 
       if (state.history.length === 0) {
         summaryEl.textContent = "0 journée archivée";
-        resultsContainer.innerHTML = `<div class="empty-state">Aucune journée archivée pour l'instant. Les journées passées apparaîtront ici avec leur date automatiquement après minuit (ou via <strong>Terminer la journée</strong>).</div>`;
+        resultsContainer.innerHTML = `<div class="empty-state">Aucune journée archivée pour l'instant. Les journées passées apparaîtront ici avec leur date automatiquement après minuit.</div>`;
         return;
       }
 
@@ -1080,8 +1069,6 @@
       saveState();
       renderAll();
     });
-
-    document.getElementById("nextDayBtn").addEventListener("click", endDayManual);
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
       state = structuredClone(defaultState);
