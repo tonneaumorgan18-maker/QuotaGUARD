@@ -738,7 +738,6 @@
       color: var(--muted);
     }
 
-    /* Petit cadre menu en bas de l'écran */
     .bottom-menu-frame {
       position: fixed;
       left: 50%;
@@ -841,7 +840,6 @@
         </div>
       </header>
 
-      <!-- PAGE PRINCIPALE : ACCUEIL -->
       <div id="homePage">
         <div class="nav-tabs">
           <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
@@ -923,7 +921,6 @@
         </section>
       </div>
 
-      <!-- PAGE PROFIL -->
       <section class="page-card" id="profilePage" style="display: none;">
         <h2>👤 Profil</h2>
         <p class="desc">Personnalise ton identité sur QuotaGuard et retrouve un aperçu de ta progression.</p>
@@ -964,7 +961,6 @@
         </div>
       </section>
 
-      <!-- PAGE PARAMÈTRES -->
       <section class="page-card" id="settingsPage" style="display: none;">
         <h2>⚙️ Paramètres</h2>
         <p class="desc">Ajuste le comportement de l'application et la gestion de tes données locales.</p>
@@ -1023,7 +1019,6 @@
 
   <button class="fab-add" id="toggleFormBtn" aria-label="Nouvelle limite" title="Nouvelle limite">+</button>
 
-  <!-- Petit cadre menu en bas de l'écran -->
   <nav class="bottom-menu-frame" aria-label="Menu principal">
     <button type="button" class="bottom-menu-btn active" id="menuHomeBtn" onclick="switchBottomPage('home')">
       <span>🏠</span>
@@ -1662,4 +1657,222 @@
 
     function renderQuotas() {
       const container = document.getElementById("quotasContainer");
-      if (state.quotas.length === 0
+      if (state.quotas.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aucune limite active. Clique sur le bouton <strong>+</strong> en bas à droite pour commencer.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.quotas.map((q) => {
+        const isEditing = state.editingId === q.id;
+        return `
+          <article class="quota-card" id="card-${q.id}">
+            <div class="quota-top">
+              <div class="quota-title">
+                <span>${q.icon} ${escapeHtml(q.name)}</span>
+                <span class="badge">${q.mode === "strict" ? "Strict" : "Cool"}</span>
+                ${q.debt > 0 ? `<span class="badge debt">Dette : -${q.debt}</span>` : ""}
+              </div>
+              <div class="card-tools">
+                <button class="btn-ghost" onclick="toggleEditQuota('${q.id}')">${isEditing ? "Fermer" : "Modifier"}</button>
+                <button class="btn-danger-ghost" onclick="deleteQuota('${q.id}')">Supprimer</button>
+              </div>
+            </div>
+
+            <div class="quota-counter">
+              <span class="count-text"></span>
+              <span class="status-text" style="font-size: 0.85rem;"></span>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-bar"></div>
+            </div>
+
+            <div class="quota-actions">
+              <button class="btn-add" onclick="addOneQuota('${q.id}', this)">+1</button>
+              ${q.debt > 0 ? `<button class="btn-ghost" onclick="clearQuotaDebt('${q.id}')">Effacer dette (-${q.debt})</button>` : ""}
+            </div>
+
+            <div class="edit-box ${isEditing ? "open" : ""}" id="edit-box-${q.id}">
+              <div class="form-grid">
+                <label>
+                  Icône
+                  <input type="text" id="edit-icon-${q.id}" value="${escapeHtml(q.icon)}" maxlength="4" />
+                </label>
+                <label>
+                  Nom
+                  <input type="text" id="edit-name-${q.id}" value="${escapeHtml(q.name)}" />
+                </label>
+                <label>
+                  Limite de base / jour
+                  <input type="number" id="edit-limit-${q.id}" value="${q.baseLimit}" min="1" max="999" />
+                </label>
+                <label>
+                  Unité
+                  <input type="text" id="edit-unit-${q.id}" value="${escapeHtml(q.unit)}" />
+                </label>
+                <label>
+                  Mode
+                  <select id="edit-mode-${q.id}">
+                    <option value="cool" ${q.mode === "cool" ? "selected" : ""}>Cool (-5 pts)</option>
+                    <option value="strict" ${q.mode === "strict" ? "selected" : ""}>Strict (-15 pts + dette)</option>
+                  </select>
+                </label>
+              </div>
+              <div style="margin-top: 12px; display: flex; gap: 8px;">
+                <button class="btn-primary" onclick="saveEditedQuota('${q.id}')">Enregistrer</button>
+                <button class="btn-secondary" onclick="toggleEditQuota('${q.id}')">Annuler</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      requestAnimationFrame(() => {
+        state.quotas.forEach(updateCard);
+      });
+    }
+
+    function renderAll() {
+      updateHeaderAndLogs();
+      renderBottomPages();
+      renderTabs();
+      renderHistory();
+      renderFabVisibility();
+
+      const formCard = document.getElementById("createFormCard");
+      formCard.classList.toggle("open", Boolean(state.formOpen));
+
+      renderQuotas();
+    }
+
+    function exportBackup() {
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `quotaguard-sauvegarde-${state.activeDateKey}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("Sauvegarde JSON exportée");
+    }
+
+    function triggerImportBackup() {
+      document.getElementById("importFileInput").click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result || "{}"));
+          if (!imported || !Array.isArray(imported.quotas)) {
+            showToast("Fichier de sauvegarde invalide");
+            return;
+          }
+          state = {
+            ...structuredClone(defaultState),
+            ...imported,
+            activeDateKey: imported.activeDateKey || getTodayKey(),
+            selectedDateKey: imported.selectedDateKey || imported.activeDateKey || getTodayKey(),
+            profile: {
+              ...structuredClone(defaultState.profile),
+              ...(imported.profile && typeof imported.profile === "object" ? imported.profile : {})
+            },
+            settings: {
+              ...structuredClone(defaultState.settings),
+              ...(imported.settings && typeof imported.settings === "object" ? imported.settings : {})
+            },
+            quotas: imported.quotas,
+            history: Array.isArray(imported.history) ? imported.history : [],
+            logs: Array.isArray(imported.logs) ? imported.logs : []
+          };
+          addLog(`Sauvegarde importée depuis ${file.name}.`);
+          saveState();
+          renderAll();
+          showToast("Sauvegarde restaurée");
+        } catch {
+          showToast("Impossible de lire ce fichier JSON");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    const formCard = document.getElementById("createFormCard");
+    const fabBtn = document.getElementById("toggleFormBtn");
+
+    fabBtn.addEventListener("click", () => {
+      triggerAnim(fabBtn, "press-anim");
+      state.formOpen = !state.formOpen;
+      formCard.classList.toggle("open", state.formOpen);
+      saveState();
+      if (state.formOpen) {
+        formCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("qName").focus();
+      }
+    });
+
+    document.getElementById("cancelFormBtn").addEventListener("click", () => {
+      state.formOpen = false;
+      formCard.classList.remove("open");
+      saveState();
+    });
+
+    document.getElementById("saveQuotaBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("qName");
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+
+      const icon = document.getElementById("qIcon").value.trim() || "🎯";
+      const baseLimit = Math.max(1, parseInt(document.getElementById("qLimit").value, 10) || 1);
+      const unit = document.getElementById("qUnit").value.trim() || "fois";
+      const mode = document.getElementById("qMode").value;
+
+      state.quotas.push({
+        id: "q_" + Date.now(),
+        icon,
+        name,
+        baseLimit,
+        debt: 0,
+        count: 0,
+        unit,
+        mode
+      });
+
+      nameInput.value = "";
+      state.formOpen = false;
+      formCard.classList.remove("open");
+      addLog(`Nouvelle limite ajoutée : ${icon} ${name} (${baseLimit} ${unit}/j).`);
+      saveState();
+      renderAll();
+      showToast("Nouvelle limite ajoutée");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    syncWithMidnight();
+    setInterval(syncWithMidnight, 30000);
+    renderAll();
+  </script>
+</body>
+</html>
