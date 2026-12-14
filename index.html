@@ -1021,78 +1021,78 @@
 </head>
 <body data-wallpaper="ocean">
   <div class="container">
-    <header>
-      <div class="brand">
-        <div class="brand-top-row">
-          <h1>🛡️ QuotaGuard</h1>
-          <span class="brand-greeting" id="headerMemberBadge">👋 Morgan</span>
-        </div>
-
-        <div class="discord-box" role="region" aria-label="Salons d'infos">
-          <div class="discord-channels" role="tablist" aria-label="Catégories">
-            <button type="button" class="discord-chan-btn active" id="chanWelcomeBtn" role="tab" aria-selected="true" onclick="selectDiscordChannel('welcome')">
-              <span>✨</span>
-              <span>bienvenu</span>
-            </button>
-            <button type="button" class="discord-chan-btn" id="chanRulesBtn" role="tab" aria-selected="false" onclick="selectDiscordChannel('rules')">
-              <span>📜</span>
-              <span>règle</span>
-            </button>
-            <button type="button" class="discord-chan-btn" id="chanCreatorBtn" role="tab" aria-selected="false" onclick="selectDiscordChannel('creator')">
-              <span>🛠️</span>
-              <span>créateur</span>
-            </button>
-          </div>
-          <p class="discord-message" id="headerSubtitle">Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.</p>
-        </div>
-
-        <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
-      </div>
-
-      <div class="header-right-cluster">
-        <div class="stats-bar">
-          <div class="stat-pill">
-            <div class="label">Score</div>
-            <div class="value" id="scoreValue">100</div>
-          </div>
-          <div class="stat-pill">
-            <div class="label">Rang</div>
-            <div class="value" id="rankValue">Argent</div>
-          </div>
-          <div class="stat-pill">
-            <div class="label">Limites OK</div>
-            <div class="value" id="okQuotasValue">0/0</div>
-          </div>
-        </div>
-
-        <div class="header-cal-box" id="headerCalendarBox" aria-label="Calendrier rapide">
-          <div class="hcal-top">
-            <span class="hcal-title" id="calMonthTitle">Mois</span>
-            <div class="hcal-nav">
-              <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(-1)" title="Mois précédent">‹</button>
-              <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(0)" title="Aujourd'hui">•</button>
-              <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(1)" title="Mois suivant">›</button>
-            </div>
-          </div>
-
-          <div class="hcal-weekdays">
-            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
-          </div>
-
-          <div class="hcal-grid" id="fullMonthGrid"></div>
-
-          <div class="hcal-footer">
-            <span class="lbl">Date</span>
-            <div class="hcal-footer-right">
-              <span class="val" id="dateValue">--/--/----</span>
-              <button type="button" class="hcal-link-btn" onclick="jumpToHistoryForSelectedDate()" title="Voir cette date dans l'historique">Voir</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-
     <div id="homePage">
+      <header>
+        <div class="brand">
+          <div class="brand-top-row">
+            <h1>🛡️ QuotaGuard</h1>
+            <span class="brand-greeting" id="headerMemberBadge">👋 Morgan</span>
+          </div>
+
+          <div class="discord-box" role="region" aria-label="Salons d'infos">
+            <div class="discord-channels" role="tablist" aria-label="Catégories">
+              <button type="button" class="discord-chan-btn active" id="chanWelcomeBtn" role="tab" aria-selected="true" onclick="selectDiscordChannel('welcome')">
+                <span>✨</span>
+                <span>bienvenu</span>
+              </button>
+              <button type="button" class="discord-chan-btn" id="chanRulesBtn" role="tab" aria-selected="false" onclick="selectDiscordChannel('rules')">
+                <span>📜</span>
+                <span>règle</span>
+              </button>
+              <button type="button" class="discord-chan-btn" id="chanCreatorBtn" role="tab" aria-selected="false" onclick="selectDiscordChannel('creator')">
+                <span>🛠️</span>
+                <span>créateur</span>
+              </button>
+            </div>
+            <p class="discord-message" id="headerSubtitle">Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.</p>
+          </div>
+
+          <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
+        </div>
+
+        <div class="header-right-cluster">
+          <div class="stats-bar">
+            <div class="stat-pill">
+              <div class="label">Score</div>
+              <div class="value" id="scoreValue">100</div>
+            </div>
+            <div class="stat-pill">
+              <div class="label">Rang</div>
+              <div class="value" id="rankValue">Argent</div>
+            </div>
+            <div class="stat-pill">
+              <div class="label">Limites OK</div>
+              <div class="value" id="okQuotasValue">0/0</div>
+            </div>
+          </div>
+
+          <div class="header-cal-box" id="headerCalendarBox" aria-label="Calendrier rapide">
+            <div class="hcal-top">
+              <span class="hcal-title" id="calMonthTitle">Mois</span>
+              <div class="hcal-nav">
+                <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(-1)" title="Mois précédent">‹</button>
+                <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(0)" title="Aujourd'hui">•</button>
+                <button type="button" class="hcal-nav-btn" onclick="changeCalendarMonth(1)" title="Mois suivant">›</button>
+              </div>
+            </div>
+
+            <div class="hcal-weekdays">
+              <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+
+            <div class="hcal-grid" id="fullMonthGrid"></div>
+
+            <div class="hcal-footer">
+              <span class="lbl">Date</span>
+              <div class="hcal-footer-right">
+                <span class="val" id="dateValue">--/--/----</span>
+                <button type="button" class="hcal-link-btn" onclick="jumpToHistoryForSelectedDate()" title="Voir cette date dans l'historique">Voir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
       <div class="nav-tabs">
         <div class="nav-tabs-left">
           <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
@@ -1303,7 +1303,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const APP_BUILD_TAG = "2026-12-14-v6";
+    const APP_BUILD_TAG = "2026-12-14-v7";
     const WALLPAPER_LABELS = {
       ocean: "Nuit océan",
       forest: "Forêt apaisée",
