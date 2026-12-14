@@ -31,14 +31,17 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 45%), var(--bg);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 15%, rgba(34, 197, 94, 0.06), transparent 38%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 116px;
+      padding: 24px 16px 118px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -53,15 +56,24 @@
       border-radius: 18px;
       padding: 20px;
       margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
     }
 
     .brand {
       flex: 1;
-      min-width: 260px;
+      min-width: 270px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
@@ -71,14 +83,24 @@
       gap: 8px;
     }
 
+    .brand-greeting {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
     .discord-box {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.62);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .discord-channels {
@@ -92,31 +114,43 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
+      padding: 5px 11px;
+      font-size: 0.8rem;
       font-weight: 700;
       box-shadow: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+    }
+
+    .discord-chan-btn:hover {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.55);
     }
 
     .discord-chan-btn.active {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
       color: #e0f2fe;
       border-color: var(--accent);
     }
 
     .brand p.discord-message {
       color: var(--text);
-      font-size: 0.88rem;
-      line-height: 1.48;
+      font-size: 0.9rem;
+      line-height: 1.5;
       margin-top: 0;
+    }
+
+    .header-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .save-hint {
       display: inline-block;
-      align-self: flex-start;
       font-size: 0.78rem;
       color: #7dd3fc;
       background: rgba(56, 189, 248, 0.1);
@@ -137,7 +171,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      min-width: 132px;
+      min-width: 136px;
     }
 
     .stat-pill {
@@ -161,8 +195,8 @@
     }
 
     .header-cal-box {
-      width: 248px;
-      background: linear-gradient(160deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.55));
+      width: 252px;
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.09), rgba(15, 23, 42, 0.62));
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 11px;
@@ -231,7 +265,7 @@
       aspect-ratio: 1 / 1;
       padding: 0;
       border-radius: 6px;
-      background: rgba(39, 53, 73, 0.75);
+      background: rgba(39, 53, 73, 0.78);
       color: var(--text);
       border: 1px solid transparent;
       font-size: 0.68rem;
@@ -240,6 +274,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .hcal-day:hover {
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     .hcal-day.muted-day {
@@ -263,10 +301,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 5px 8px;
+      padding: 6px 8px;
       font-size: 0.7rem;
     }
 
@@ -277,16 +315,41 @@
       font-size: 0.62rem;
     }
 
+    .hcal-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .hcal-footer .val {
       font-weight: 700;
       color: #7dd3fc;
       font-size: 0.74rem;
     }
 
+    .hcal-link-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
     .nav-tabs {
       display: flex;
       gap: 10px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-tabs-left {
+      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -310,7 +373,7 @@
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-bottom: 20px;
@@ -332,7 +395,7 @@
       font-size: 0.9rem;
       position: relative;
       transform: translateY(0);
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-primary {
@@ -640,6 +703,7 @@
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -757,23 +821,32 @@
       padding: 18px;
     }
 
+    .log-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
     .log-box h2 {
       font-size: 1rem;
-      margin-bottom: 10px;
+      margin-bottom: 0;
     }
 
     .log-list {
       list-style: none;
       display: grid;
       gap: 6px;
-      max-height: 200px;
+      max-height: 210px;
       overflow-y: auto;
       font-size: 0.86rem;
       color: var(--muted);
     }
 
     .log-list li {
-      padding: 6px 10px;
+      padding: 7px 10px;
       background: var(--bg);
       border-radius: 8px;
     }
@@ -877,7 +950,10 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>🛡️ QuotaGuard</h1>
+        <div class="brand-top-row">
+          <h1>🛡️ QuotaGuard</h1>
+          <span class="brand-greeting" id="headerMemberBadge">👋 Salut Morgan</span>
+        </div>
 
         <div class="discord-box" role="region" aria-label="Salons d'infos">
           <div class="discord-channels" role="tablist" aria-label="Catégories">
@@ -897,7 +973,10 @@
           <p class="discord-message" id="headerSubtitle">Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.</p>
         </div>
 
-        <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
+        <div class="header-meta-row">
+          <span class="save-hint" id="saveHint">💾 Sauvegarde active — reprise au dernier point</span>
+          <button type="button" class="btn-ghost" onclick="openCreateForm()">➕ Nouvelle limite</button>
+        </div>
       </div>
 
       <div class="header-right-cluster">
@@ -934,7 +1013,10 @@
 
           <div class="hcal-footer">
             <span class="lbl">Date</span>
-            <span class="val" id="dateValue">--/--/----</span>
+            <div class="hcal-footer-right">
+              <span class="val" id="dateValue">--/--/----</span>
+              <button type="button" class="hcal-link-btn" onclick="jumpToHistoryForSelectedDate()" title="Voir cette date dans l'historique">Voir</button>
+            </div>
           </div>
         </div>
       </div>
@@ -942,8 +1024,11 @@
 
     <div id="homePage">
       <div class="nav-tabs">
-        <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
-        <button class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">🗂️ Historique (<span id="historyCount">0</span>)</button>
+        <div class="nav-tabs-left">
+          <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
+          <button class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">🗂️ Historique (<span id="historyCount">0</span>)</button>
+        </div>
+        <span style="font-size: 0.82rem; color: var(--muted);" id="todayDateCaption"></span>
       </div>
 
       <div id="todayView">
@@ -952,6 +1037,9 @@
             <button class="btn-ghost" id="exportJsonBtn" onclick="exportBackup()">⬇️ Exporter</button>
             <button class="btn-ghost" id="importJsonBtn" onclick="triggerImportBackup()">⬆️ Importer</button>
             <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="handleImportFile(event)" />
+          </div>
+          <div class="toolbar-group">
+            <button class="btn-ghost" onclick="resetTodayCounters()">🔄 Remettre les compteurs du jour à 0</button>
           </div>
         </div>
 
@@ -1001,7 +1089,8 @@
               placeholder="🔍 Rechercher une limite, une date (ex. Hamburgers, 14/12/2026, décembre)..."
               oninput="updateHistoryFilters(this.value)"
             />
-            <button class="btn-danger-ghost" id="clearHistoryFiltersBtn" onclick="clearHistoryFilters()">Effacer</button>
+            <button class="btn-danger-ghost" id="clearHistoryFiltersBtn" onclick="clearHistoryFilters()">Effacer filtres</button>
+            <button class="btn-danger-ghost" id="clearHistoryAllBtn" onclick="clearHistoryArchive()">Vider archive</button>
           </div>
           <div class="filter-chips">
             <button class="chip-btn active" id="filterAllBtn" onclick="setHistoryFilter('all')">Tous les jours</button>
@@ -1016,7 +1105,10 @@
       </section>
 
       <section class="log-box">
-        <h2>Journal récent</h2>
+        <div class="log-box-top">
+          <h2>Journal récent</h2>
+          <button type="button" class="btn-danger-ghost" onclick="clearLogs()">Vider le journal</button>
+        </div>
         <ul class="log-list" id="logList"></ul>
       </section>
     </div>
@@ -1115,6 +1207,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
+    const APP_BUILD_TAG = "2026-12-14-v4";
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -1238,7 +1331,15 @@
 
     function addLog(text, dateKey = state.activeDateKey) {
       state.logs.unshift(`${formatDateShort(dateKey)} — ${text}`);
-      state.logs = state.logs.slice(0, 30);
+      state.logs = state.logs.slice(0, 40);
+    }
+
+    function clearLogs() {
+      if (!window.confirm("Vider le journal récent ?")) return;
+      state.logs = [`${formatDateShort(state.activeDateKey)} — Journal réinitialisé.`];
+      saveState();
+      updateHeaderAndLogs();
+      showToast("Journal vidé");
     }
 
     function getEffectiveLimit(q) {
@@ -1292,11 +1393,24 @@
       if (!subtitleEl) return;
 
       if (chan === "rules") {
-        subtitleEl.textContent = "📜 Règle : ajoute tes limites, appuie sur +1 à chaque fois. Mode Cool = -5 pts au dépassement ; mode Strict = -15 pts et dette le lendemain. Remise à zéro à minuit.";
+        subtitleEl.textContent = "📜 Règle : pose tes limites, clique sur +1 quand tu en profites. Mode Cool = -5 pts au dépassement ; mode Strict = -15 pts et dette le lendemain. Remise à zéro à minuit.";
       } else if (chan === "creator") {
-        subtitleEl.textContent = "🛠️ Créateur : projet imaginé et façonné par Fauchex pour garder le contrôle au quotidien en toute simplicité.";
+        subtitleEl.textContent = "🛠️ Créateur : imaginé par Fauchex pour garder le cap facilement sans prise de tête.";
       } else {
         subtitleEl.textContent = "Salut ! Bienvenue sur QuotaGuard 👋 Pose tes limites du jour, garde le rythme et on repart à zéro à minuit.";
+      }
+    }
+
+    function openCreateForm() {
+      state.activePage = "home";
+      state.activeTab = "today";
+      state.formOpen = true;
+      saveState();
+      renderAll();
+      const card = document.getElementById("createFormCard");
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("qName")?.focus();
       }
     }
 
@@ -1327,6 +1441,9 @@
       document.getElementById("menuProfileBtn").classList.toggle("active", page === "profile");
       document.getElementById("menuSettingsBtn").classList.toggle("active", page === "settings");
 
+      const memberName = state.profile.name || "Membre";
+      document.getElementById("headerMemberBadge").textContent = `👋 ${memberName}`;
+
       renderDiscordChannelBox();
 
       const calBox = document.getElementById("headerCalendarBox");
@@ -1337,7 +1454,7 @@
       document.getElementById("toggleConfirmBtn").textContent = state.settings.confirmAdd ? "Activée" : "Désactivée";
       document.getElementById("toggleCalendarBtn").textContent = state.settings.showCalendar ? "Visible" : "Masqué";
 
-      document.getElementById("profileDisplayName").textContent = state.profile.name || "Membre";
+      document.getElementById("profileDisplayName").textContent = memberName;
       document.getElementById("profileRankValue").textContent = getRank(state.score);
       document.getElementById("profileScoreValue").textContent = state.score;
       document.getElementById("profileQuotasCount").textContent = state.quotas.length;
@@ -1407,6 +1524,16 @@
       saveState();
       renderMonthCalendar();
       showToast(`Date sélectionnée : ${formatDateShort(dateKey)}`);
+    }
+
+    function jumpToHistoryForSelectedDate() {
+      const targetDate = state.selectedDateKey || state.activeDateKey;
+      state.activePage = "home";
+      state.activeTab = "history";
+      state.historyQuery = formatDateShort(targetDate);
+      saveState();
+      renderAll();
+      showToast(`Historique filtré sur ${formatDateShort(targetDate)}`);
     }
 
     function renderMonthCalendar() {
@@ -1555,6 +1682,35 @@
       }
     }
 
+    function undoOneQuota(id) {
+      const q = state.quotas.find((item) => item.id === id);
+      if (!q || q.count <= 0) return;
+
+      const limit = getEffectiveLimit(q);
+      const wasOver = q.count > limit;
+      if (wasOver) {
+        const refund = q.mode === "strict" ? 15 : 5;
+        state.score += refund;
+      }
+      q.count -= 1;
+      addLog(`Dernier +1 annulé sur ${q.icon} ${q.name} (${q.count}/${limit}).`);
+      saveState();
+      updateHeaderAndLogs();
+      updateCard(q);
+      showToast(`-1 sur ${q.name}`);
+    }
+
+    function resetTodayCounters() {
+      if (!window.confirm("Remettre tous les compteurs d'aujourd'hui à 0 ?")) return;
+      state.quotas.forEach((q) => {
+        q.count = 0;
+      });
+      addLog("Compteurs du jour remis à 0.");
+      saveState();
+      renderAll();
+      showToast("Compteurs remis à 0");
+    }
+
     function toggleEditQuota(id) {
       state.editingId = state.editingId === id ? null : id;
       saveState();
@@ -1627,6 +1783,7 @@
       document.getElementById("tabHistoryBtn").classList.toggle("active", isHistory);
       document.getElementById("todayView").style.display = isHistory ? "none" : "block";
       document.getElementById("historyView").classList.toggle("active", isHistory);
+      document.getElementById("todayDateCaption").textContent = formatDateLong(state.activeDateKey);
     }
 
     function updateHistoryFilters(query) {
@@ -1647,6 +1804,17 @@
       document.getElementById("historySearchInput").value = "";
       saveState();
       renderHistory();
+      showToast("Filtres réinitialisés");
+    }
+
+    function clearHistoryArchive() {
+      if (state.history.length === 0) return;
+      if (!window.confirm("Supprimer toutes les journées archivées de l'historique ?")) return;
+      state.history = [];
+      addLog("Archive de l'historique vidée.");
+      saveState();
+      renderHistory();
+      showToast("Historique vidé");
     }
 
     function renderHistory() {
@@ -1802,6 +1970,7 @@
 
             <div class="quota-actions">
               <button class="btn-add" onclick="addOneQuota('${q.id}', this)">+1</button>
+              ${q.count > 0 ? `<button class="btn-ghost" onclick="undoOneQuota('${q.id}')">Annuler dernier +1</button>` : ""}
               ${q.debt > 0 ? `<button class="btn-ghost" onclick="clearQuotaDebt('${q.id}')">Effacer dette (-${q.debt})</button>` : ""}
             </div>
 
@@ -1859,7 +2028,7 @@
     }
 
     function exportBackup() {
-      const payload = JSON.stringify(state, null, 2);
+      const payload = JSON.stringify({ build: APP_BUILD_TAG, ...state }, null, 2);
       const blob = new Blob([payload], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -1979,7 +2148,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register(`./sw.js?v=${APP_BUILD_TAG}`).catch(() => {});
       });
     }
 
