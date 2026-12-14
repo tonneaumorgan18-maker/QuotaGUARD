@@ -83,6 +83,24 @@
       transition: background 0.3s ease, color 0.2s ease;
     }
 
+    body.compact-mode .quota-card,
+    body.compact-mode .history-card,
+    body.compact-mode .page-card,
+    body.compact-mode .log-box {
+      padding: 13px 15px;
+    }
+
+    body.compact-mode .quotas-list,
+    body.compact-mode .history-results,
+    body.compact-mode .page-card {
+      gap: 10px;
+    }
+
+    body.compact-mode .progress-wrap {
+      margin: 8px 0 12px;
+      height: 10px;
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -406,13 +424,44 @@
       border-color: var(--accent);
     }
 
+    .rhythm-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .rhythm-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .rhythm-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-start;
       align-items: center;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .toolbar-group {
@@ -521,6 +570,30 @@
       display: block;
     }
 
+    .templates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .template-chip {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .template-chip:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
@@ -613,7 +686,7 @@
       background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
-      margin: 10px 0 16px;
+      margin: 10px 0 14px;
     }
 
     .progress-bar {
@@ -622,6 +695,39 @@
       background: var(--green);
       border-radius: 999px;
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    .context-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .ctx-chip {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .ctx-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border-color: var(--accent);
+    }
+
+    .ctx-note-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 5px 9px !important;
+      font-size: 0.78rem !important;
+      border-radius: 8px !important;
     }
 
     .quota-actions {
@@ -894,6 +1000,17 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-reward-pill {
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
     }
 
     .rank-step-sub {
@@ -963,6 +1080,7 @@
     }
 
     .profile-white-panel input,
+    .profile-white-panel select,
     .profile-white-panel textarea {
       background: #ffffff;
       color: #0f172a;
@@ -970,9 +1088,18 @@
     }
 
     .profile-white-panel input:focus,
+    .profile-white-panel select:focus,
     .profile-white-panel textarea:focus {
       outline: 2px solid var(--accent);
       border-color: var(--accent);
+    }
+
+    .thoughts-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .thoughts-list {
@@ -992,6 +1119,37 @@
       box-shadow: 0 3px 10px rgba(2, 6, 23, 0.12);
     }
 
+    .thought-card.pinned {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .thought-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thought-mood-badge {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .thought-pin-badge {
+      background: #dbeafe;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
     .thought-text {
       font-size: 0.94rem;
       line-height: 1.45;
@@ -1007,6 +1165,23 @@
       gap: 10px;
       font-size: 0.76rem;
       color: #64748b;
+      flex-wrap: wrap;
+    }
+
+    .thought-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .thought-pin-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+      box-shadow: none;
     }
 
     .thought-delete-btn {
@@ -1088,6 +1263,10 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
+    }
+
+    .log-box.hidden-panel {
+      display: none;
     }
 
     .log-box-top {
@@ -1297,6 +1476,14 @@
         </div>
       </header>
 
+      <div class="rhythm-banner" aria-label="Rythme sur 7 jours">
+        <strong style="font-size: 0.86rem;">📈 Rythme (7 jours)</strong>
+        <div class="rhythm-pills">
+          <span class="rhythm-pill" id="rhythmCleanDays">0/7 j sans dépassement</span>
+          <span class="rhythm-pill" id="rhythmStreak">🔥 Série : 0 j</span>
+        </div>
+      </div>
+
       <div class="nav-tabs">
         <div class="nav-tabs-left">
           <button class="tab-btn active" id="tabTodayBtn" onclick="switchTab('today')">📋 Aujourd'hui</button>
@@ -1316,6 +1503,13 @@
 
         <section class="form-card" id="createFormCard">
           <strong>Créer une nouvelle limite quotidienne</strong>
+          <div class="templates-row" role="group" aria-label="Modèles rapides">
+            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 700;">Modèles :</span>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('🎮', 'Écrans / Jeux', 2, 'h', 'strict')">🎮 Écrans / Jeux</button>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('🍔', 'Snacks / Fast-food', 1, 'fois', 'cool')">🍔 Snacks / Fast-food</button>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('💶', 'Dépenses plaisir', 15, '€', 'strict')">💶 Dépenses plaisir</button>
+            <button type="button" class="template-chip" onclick="applyQuotaTemplate('📱', 'Réseaux / Vidéos', 45, 'min', 'cool')">📱 Réseaux / Vidéos</button>
+          </div>
           <div class="form-grid">
             <label>
               Icône
@@ -1375,7 +1569,7 @@
         <div class="history-results" id="historyResultsContainer"></div>
       </section>
 
-      <section class="log-box">
+      <section class="log-box" id="journalBox">
         <div class="log-box-top">
           <h2>Journal récent</h2>
           <button type="button" class="btn-danger-ghost" onclick="clearLogs()">Vider le journal</button>
@@ -1386,7 +1580,7 @@
 
     <section class="page-card" id="rankPage" style="display: none;">
       <h2>🏆 Rang & Ligne du temps</h2>
-      <p class="desc">Découvre tous les rangs disponibles, ta progression sur la ligne du temps et ce qu'il te faut pour passer au palier suivant.</p>
+      <p class="desc">Découvre tous les rangs disponibles, leur titre déblocable, ta progression sur la ligne du temps et ce qu'il te faut pour passer au palier suivant.</p>
 
       <div class="rank-hero">
         <div class="rank-hero-top">
@@ -1455,6 +1649,18 @@
 
       <div class="profile-white-panel">
         <strong style="font-size: 1rem; color: #0f172a;">💭 Publier une pensée</strong>
+        <div class="form-grid" style="margin-top: 0;">
+          <label>
+            Humeur associée
+            <select id="thoughtMoodSelect">
+              <option value="😊 Positif">😊 Positif</option>
+              <option value="🎯 Concentré">🎯 Concentré</option>
+              <option value="😌 Apaisé">😌 Apaisé</option>
+              <option value="⚡ Motivé">⚡ Motivé</option>
+              <option value="🌧️ Mitigé">🌧️ Mitigé</option>
+            </select>
+          </label>
+        </div>
         <label>
           Écris ce qui te passe par la tête
           <textarea id="thoughtInput" rows="3" maxlength="280" placeholder="Ex. Belle journée, j'ai bien respecté mes limites aujourd'hui..."></textarea>
@@ -1463,13 +1669,28 @@
           <span style="font-size: 0.78rem; color: #64748b;" id="thoughtCountLabel">0 pensée publiée</span>
           <button class="btn-primary" onclick="publishThought()">Publier la pensée</button>
         </div>
+
+        <div class="thoughts-toolbar">
+          <input
+            type="search"
+            id="thoughtSearchInput"
+            placeholder="🔍 Rechercher dans tes pensées..."
+            oninput="updateThoughtSearch(this.value)"
+            style="flex: 1; min-width: 190px; padding: 7px 10px; font-size: 0.84rem;"
+          />
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="chip-btn active" id="thoughtFilterAllBtn" onclick="setThoughtFilter('all')">Toutes</button>
+            <button type="button" class="chip-btn" id="thoughtFilterPinnedBtn" onclick="setThoughtFilter('pinned')">Épinglées</button>
+          </div>
+        </div>
+
         <ul class="thoughts-list" id="thoughtsList"></ul>
       </div>
     </section>
 
     <section class="page-card" id="settingsPage" style="display: none;">
       <h2>⚙️ Paramètres</h2>
-      <p class="desc">Ajuste le comportement de l'application, le fond d'écran et la gestion de tes données locales.</p>
+      <p class="desc">Ajuste le comportement de l'application, le fond d'écran, le confort d'affichage et la gestion de tes données locales.</p>
 
       <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
         <div>
@@ -1518,6 +1739,22 @@
 
       <div class="setting-row">
         <div>
+          <strong>Journal récent sur l'accueil</strong>
+          <span>Affiche ou masque le bloc « Journal récent » en bas de l'accueil.</span>
+        </div>
+        <button class="btn-ghost" id="toggleJournalBtn" onclick="toggleJournalSetting()">Visible</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Affichage compact</strong>
+          <span>Resserre légèrement les marges et cartes pour voir plus d'éléments à l'écran.</span>
+        </div>
+        <button class="btn-ghost" id="toggleCompactBtn" onclick="toggleCompactSetting()">Désactivé</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
           <strong>Sauvegarde & réinitialisation</strong>
           <span>Exporte tes données en JSON ou efface la sauvegarde locale pour repartir de zéro.</span>
         </div>
@@ -1554,7 +1791,7 @@
 
   <script>
     const STORAGE_KEY = "quotaguard_v1";
-    const APP_BUILD_TAG = "2026-12-14-v9";
+    const APP_BUILD_TAG = "2026-12-14-v10";
     const WALLPAPER_LABELS = {
       ocean: "Nuit océan",
       forest: "Forêt apaisée",
@@ -1563,11 +1800,18 @@
       slate: "Ardoise mate"
     };
 
+    const CONTEXT_TAGS = [
+      { id: "tranquille", label: "😌 tranquille" },
+      { id: "tentation", label: "⚡ tentation" },
+      { id: "court", label: "⏱️ session courte" }
+    ];
+
     const RANK_TIMELINE = [
       {
         id: "fragile",
         name: "Fragile",
         icon: "🪫",
+        rewardTitle: "Titre : Observateur",
         minScore: 0,
         maxScore: 29,
         color: "#ef4444",
@@ -1577,6 +1821,7 @@
         id: "bronze",
         name: "Bronze",
         icon: "🥉",
+        rewardTitle: "Titre : Gardien des bases",
         minScore: 30,
         maxScore: 69,
         color: "#d97706",
@@ -1586,6 +1831,7 @@
         id: "argent",
         name: "Argent",
         icon: "🥈",
+        rewardTitle: "Titre : Maître du rythme",
         minScore: 70,
         maxScore: 109,
         color: "#38bdf8",
@@ -1595,6 +1841,7 @@
         id: "or",
         name: "Or",
         icon: "🥇",
+        rewardTitle: "Titre : Esprit d'acier",
         minScore: 110,
         maxScore: 149,
         color: "#f59e0b",
@@ -1604,6 +1851,7 @@
         id: "diamant",
         name: "Diamant",
         icon: "💎",
+        rewardTitle: "Titre : Légende QuotaGuard",
         minScore: 150,
         maxScore: null,
         color: "#22c55e",
@@ -1665,6 +1913,8 @@
       discordChannel: "welcome",
       historyQuery: "",
       historyFilter: "all",
+      thoughtQuery: "",
+      thoughtFilter: "all",
       formOpen: false,
       editingId: null,
       lastUpdated: null,
@@ -1677,11 +1927,13 @@
       settings: {
         confirmAdd: true,
         showCalendar: true,
+        showJournal: true,
+        compactMode: false,
         wallpaper: "ocean"
       },
       quotas: [
-        { id: "q1", icon: "🍔", name: "Hamburgers", baseLimit: 2, debt: 0, count: 0, unit: "fois", mode: "cool" },
-        { id: "q2", icon: "🎮", name: "Jeux vidéo", baseLimit: 1, debt: 0, count: 0, unit: "session", mode: "strict" }
+        { id: "q1", icon: "🍔", name: "Hamburgers", baseLimit: 2, debt: 0, count: 0, unit: "fois", mode: "cool", contextTag: "tranquille", contextNote: "" },
+        { id: "q2", icon: "🎮", name: "Jeux vidéo", baseLimit: 1, debt: 0, count: 0, unit: "session", mode: "strict", contextTag: "court", contextNote: "" }
       ],
       history: [],
       logs: [`${formatDateShort(getTodayKey())} — Bienvenue sur QuotaGuard ! Ajoute tes limites et suis ta journée.`]
@@ -1715,6 +1967,7 @@
           mergedSettings.wallpaper = "ocean";
         }
         const rawProfile = parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {};
+        const rawQuotas = Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas);
         return {
           ...structuredClone(defaultState),
           ...parsed,
@@ -1726,6 +1979,8 @@
           discordChannel: ["welcome", "rules", "creator"].includes(parsed.discordChannel) ? parsed.discordChannel : "welcome",
           historyQuery: typeof parsed.historyQuery === "string" ? parsed.historyQuery : "",
           historyFilter: ["all", "exceeded", "clean"].includes(parsed.historyFilter) ? parsed.historyFilter : "all",
+          thoughtQuery: typeof parsed.thoughtQuery === "string" ? parsed.thoughtQuery : "",
+          thoughtFilter: ["all", "pinned"].includes(parsed.thoughtFilter) ? parsed.thoughtFilter : "all",
           editingId: typeof parsed.editingId === "string" ? parsed.editingId : null,
           profile: {
             name: typeof rawProfile.name === "string" ? rawProfile.name : defaultState.profile.name,
@@ -1736,7 +1991,11 @@
           },
           thoughts: Array.isArray(parsed.thoughts) ? parsed.thoughts : [],
           settings: mergedSettings,
-          quotas: Array.isArray(parsed.quotas) ? parsed.quotas : structuredClone(defaultState.quotas),
+          quotas: rawQuotas.map((q) => ({
+            ...q,
+            contextTag: typeof q.contextTag === "string" ? q.contextTag : "",
+            contextNote: typeof q.contextNote === "string" ? q.contextNote : ""
+          })),
           history: Array.isArray(parsed.history) ? parsed.history : [],
           logs: Array.isArray(parsed.logs) ? parsed.logs : structuredClone(defaultState.logs)
         };
@@ -1788,6 +2047,35 @@
 
     function getRank(score) {
       return getRankObj(score).name;
+    }
+
+    function renderRhythm7Days() {
+      const cleanEl = document.getElementById("rhythmCleanDays");
+      const streakEl = document.getElementById("rhythmStreak");
+      if (!cleanEl || !streakEl) return;
+
+      const last7 = state.history.slice(0, 7);
+      const cleanCount = last7.filter((entry) => !entry.items.some((it) => it.exceeded)).length;
+      const totalSampled = last7.length;
+
+      let streak = 0;
+      const todayAllOk = state.quotas.every((q) => q.count <= getEffectiveLimit(q));
+      if (todayAllOk && state.quotas.length > 0) {
+        streak += 1;
+      }
+      for (const entry of state.history) {
+        const dayOk = !entry.items.some((it) => it.exceeded);
+        if (dayOk) {
+          streak += 1;
+        } else {
+          break;
+        }
+      }
+
+      cleanEl.textContent = totalSampled > 0
+        ? `${cleanCount}/${totalSampled} j sans dépassement`
+        : "0/7 j sans dépassement";
+      streakEl.textContent = `🔥 Série : ${streak} j`;
     }
 
     function renderRankPage() {
@@ -1847,6 +2135,7 @@
                 <span>${r.icon}</span>
                 <span>${escapeHtml(r.name)}</span>
                 <span class="badge">${thresholdText}</span>
+                <span class="rank-reward-pill">${isUnlocked ? "🏅 " : "🔒 "}${escapeHtml(r.rewardTitle)}</span>
               </div>
               <span class="badge">${statusBadge}</span>
             </div>
@@ -1859,25 +2148,71 @@
       }).join("");
     }
 
+    function updateThoughtSearch(val) {
+      state.thoughtQuery = val;
+      saveState();
+      renderThoughts();
+    }
+
+    function setThoughtFilter(mode) {
+      state.thoughtFilter = mode === "pinned" ? "pinned" : "all";
+      saveState();
+      renderThoughts();
+    }
+
+    function togglePinThought(id) {
+      const target = state.thoughts.find((t) => t.id === id);
+      if (!target) return;
+      target.pinned = !target.pinned;
+      saveState();
+      renderThoughts();
+      showToast(target.pinned ? "Pensée épinglée" : "Pensée désépinglée");
+    }
+
     function renderThoughts() {
       const listEl = document.getElementById("thoughtsList");
       const countEl = document.getElementById("thoughtCountLabel");
       if (!listEl || !countEl) return;
 
-      const list = Array.isArray(state.thoughts) ? state.thoughts : [];
-      countEl.textContent = `${list.length} pensée${list.length > 1 ? "s" : ""} publiée${list.length > 1 ? "s" : ""}`;
+      const allThoughts = Array.isArray(state.thoughts) ? state.thoughts : [];
+      countEl.textContent = `${allThoughts.length} pensée${allThoughts.length > 1 ? "s" : ""} publiée${allThoughts.length > 1 ? "s" : ""}`;
 
-      if (list.length === 0) {
-        listEl.innerHTML = `<li class="thought-card"><span class="thought-text" style="color: #64748b;">Aucune pensée publiée pour le moment. Écris un message ci-dessus et clique sur "Publier la pensée".</span></li>`;
+      const searchInput = document.getElementById("thoughtSearchInput");
+      if (searchInput && searchInput.value !== state.thoughtQuery) {
+        searchInput.value = state.thoughtQuery;
+      }
+
+      document.getElementById("thoughtFilterAllBtn").classList.toggle("active", state.thoughtFilter !== "pinned");
+      document.getElementById("thoughtFilterPinnedBtn").classList.toggle("active", state.thoughtFilter === "pinned");
+
+      const qText = (state.thoughtQuery || "").trim().toLowerCase();
+      const filtered = allThoughts
+        .filter((t) => {
+          if (state.thoughtFilter === "pinned" && !t.pinned) return false;
+          if (!qText) return true;
+          return String(t.text || "").toLowerCase().includes(qText) ||
+                 String(t.mood || "").toLowerCase().includes(qText);
+        })
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="thought-card"><span class="thought-text" style="color: #64748b;">Aucune pensée à afficher pour ce filtre.</span></li>`;
         return;
       }
 
-      listEl.innerHTML = list.map((item) => `
-        <li class="thought-card">
+      listEl.innerHTML = filtered.map((item) => `
+        <li class="thought-card ${item.pinned ? "pinned" : ""}">
+          <div class="thought-top-row">
+            <span class="thought-mood-badge">${escapeHtml(item.mood || "😊 Positif")}</span>
+            ${item.pinned ? `<span class="thought-pin-badge">📌 Épinglée</span>` : ""}
+          </div>
           <div class="thought-text">${escapeHtml(item.text)}</div>
           <div class="thought-meta">
             <span>🕒 ${escapeHtml(item.createdAtLabel || "")}</span>
-            <button type="button" class="thought-delete-btn" onclick="deleteThought('${escapeHtml(item.id)}')">Supprimer</button>
+            <div class="thought-actions">
+              <button type="button" class="thought-pin-btn" onclick="togglePinThought('${escapeHtml(item.id)}')">${item.pinned ? "Désépingler" : "📌 Épingler"}</button>
+              <button type="button" class="thought-delete-btn" onclick="deleteThought('${escapeHtml(item.id)}')">Supprimer</button>
+            </div>
           </div>
         </li>
       `).join("");
@@ -1885,6 +2220,7 @@
 
     function publishThought() {
       const inputEl = document.getElementById("thoughtInput");
+      const moodEl = document.getElementById("thoughtMoodSelect");
       if (!inputEl) return;
       const text = inputEl.value.trim();
       if (!text) {
@@ -1895,15 +2231,18 @@
 
       const now = new Date();
       const timeLabel = `${formatDateShort(getTodayKey(now))} à ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+      const mood = moodEl ? moodEl.value : "😊 Positif";
 
       state.thoughts.unshift({
         id: "t_" + Date.now(),
         text,
+        mood,
+        pinned: false,
         createdAtLabel: timeLabel
       });
       state.thoughts = state.thoughts.slice(0, 50);
       inputEl.value = "";
-      addLog(`Nouvelle pensée publiée : "${text.slice(0, 45)}${text.length > 45 ? "…" : ""}".`);
+      addLog(`Nouvelle pensée (${mood}) : "${text.slice(0, 42)}${text.length > 42 ? "…" : ""}".`);
       saveState();
       renderThoughts();
       updateHeaderAndLogs();
@@ -1915,6 +2254,31 @@
       saveState();
       renderThoughts();
       showToast("Pensée supprimée");
+    }
+
+    function setQuotaContextTag(id, tagId) {
+      const q = state.quotas.find((item) => item.id === id);
+      if (!q) return;
+      q.contextTag = q.contextTag === tagId ? "" : tagId;
+      saveState();
+      renderQuotas();
+    }
+
+    function setQuotaContextNote(id, noteVal) {
+      const q = state.quotas.find((item) => item.id === id);
+      if (!q) return;
+      q.contextNote = noteVal;
+      saveState();
+    }
+
+    function applyQuotaTemplate(icon, name, limit, unit, mode) {
+      document.getElementById("qIcon").value = icon;
+      document.getElementById("qName").value = name;
+      document.getElementById("qLimit").value = limit;
+      document.getElementById("qUnit").value = unit;
+      document.getElementById("qMode").value = mode;
+      document.getElementById("qName").focus();
+      showToast(`Modèle "${name}" chargé`);
     }
 
     function triggerAnim(element, className) {
@@ -1929,6 +2293,7 @@
         ? state.settings.wallpaper
         : "ocean";
       document.body.setAttribute("data-wallpaper", wp);
+      document.body.classList.toggle("compact-mode", Boolean(state.settings.compactMode));
       Object.keys(WALLPAPER_LABELS).forEach((key) => {
         const btn = document.getElementById(`wp-${key}`);
         if (btn) btn.classList.toggle("active", key === wp);
@@ -2023,14 +2388,22 @@
       applyWallpaper();
       renderRankPage();
       renderThoughts();
+      renderRhythm7Days();
 
       const calBox = document.getElementById("headerCalendarBox");
       if (calBox) {
         calBox.classList.toggle("hidden-panel", !state.settings.showCalendar);
       }
 
+      const journalBox = document.getElementById("journalBox");
+      if (journalBox) {
+        journalBox.classList.toggle("hidden-panel", state.settings.showJournal === false);
+      }
+
       document.getElementById("toggleConfirmBtn").textContent = state.settings.confirmAdd ? "Activée" : "Désactivée";
       document.getElementById("toggleCalendarBtn").textContent = state.settings.showCalendar ? "Visible" : "Masqué";
+      document.getElementById("toggleJournalBtn").textContent = state.settings.showJournal === false ? "Masqué" : "Visible";
+      document.getElementById("toggleCompactBtn").textContent = state.settings.compactMode ? "Activé" : "Désactivé";
 
       document.getElementById("profileDisplayName").textContent = memberName;
       document.getElementById("profileBirthDisplay").textContent = formatBirthDateWithAge(state.profile.birthDate);
@@ -2077,6 +2450,20 @@
       saveState();
       renderBottomPages();
       showToast(state.settings.showCalendar ? "Calendrier affiché" : "Calendrier masqué");
+    }
+
+    function toggleJournalSetting() {
+      state.settings.showJournal = state.settings.showJournal === false ? true : false;
+      saveState();
+      renderBottomPages();
+      showToast(state.settings.showJournal ? "Journal affiché" : "Journal masqué");
+    }
+
+    function toggleCompactSetting() {
+      state.settings.compactMode = !state.settings.compactMode;
+      saveState();
+      renderBottomPages();
+      showToast(state.settings.compactMode ? "Mode compact activé" : "Mode compact désactivé");
     }
 
     function resetAllLocalData() {
@@ -2244,20 +2631,22 @@
       }
 
       q.count = nextCount;
+      const ctxInfo = [q.contextTag, q.contextNote].filter(Boolean).join(" · ");
 
       if (willExceed) {
         const penalty = q.mode === "strict" ? 15 : 5;
         state.score -= penalty;
-        addLog(`Dépassement sur ${q.name} (${nextCount}/${limit}) : -${penalty} pts.`);
+        addLog(`Dépassement sur ${q.name} (${nextCount}/${limit}) : -${penalty} pts${ctxInfo ? ` [${ctxInfo}]` : ""}.`);
         showToast(`Dépassement sur ${q.name} (-${penalty} pts)`);
       } else {
-        addLog(`${q.icon} ${q.name} : ${nextCount}/${limit} ${q.unit}.`);
+        addLog(`${q.icon} ${q.name} : ${nextCount}/${limit} ${q.unit}${ctxInfo ? ` [${ctxInfo}]` : ""}.`);
         showToast(`${q.icon} ${q.name} : ${nextCount}/${limit}`);
       }
 
       saveState();
       updateHeaderAndLogs();
       renderRankPage();
+      renderRhythm7Days();
       updateCard(q);
 
       if (btnEl) triggerAnim(btnEl, "press-anim");
@@ -2282,6 +2671,7 @@
       saveState();
       updateHeaderAndLogs();
       renderRankPage();
+      renderRhythm7Days();
       updateCard(q);
       showToast(`-1 sur ${q.name}`);
     }
@@ -2389,6 +2779,7 @@
       addLog("Archive de l'historique vidée.");
       saveState();
       renderHistory();
+      renderRhythm7Days();
       showToast("Historique vidé");
     }
 
@@ -2520,6 +2911,11 @@
 
       container.innerHTML = state.quotas.map((q) => {
         const isEditing = state.editingId === q.id;
+        const ctxButtons = CONTEXT_TAGS.map((tag) => {
+          const isActive = q.contextTag === tag.id;
+          return `<button type="button" class="ctx-chip ${isActive ? "active" : ""}" onclick="setQuotaContextTag('${q.id}', '${tag.id}')">${tag.label}</button>`;
+        }).join("");
+
         return `
           <article class="quota-card" id="card-${q.id}">
             <div class="quota-top">
@@ -2541,6 +2937,18 @@
 
             <div class="progress-wrap">
               <div class="progress-bar"></div>
+            </div>
+
+            <div class="context-strip" aria-label="Contexte rapide">
+              ${ctxButtons}
+              <input
+                type="text"
+                class="ctx-note-input"
+                value="${escapeHtml(q.contextNote || "")}"
+                placeholder="Note rapide (optionnel)..."
+                maxlength="60"
+                oninput="setQuotaContextNote('${q.id}', this.value)"
+              />
             </div>
 
             <div class="quota-actions">
@@ -2652,7 +3060,11 @@
             },
             thoughts: Array.isArray(imported.thoughts) ? imported.thoughts : [],
             settings: mergedSettings,
-            quotas: imported.quotas,
+            quotas: imported.quotas.map((q) => ({
+              ...q,
+              contextTag: typeof q.contextTag === "string" ? q.contextTag : "",
+              contextNote: typeof q.contextNote === "string" ? q.contextNote : ""
+            })),
             history: Array.isArray(imported.history) ? imported.history : [],
             logs: Array.isArray(imported.logs) ? imported.logs : []
           };
@@ -2718,7 +3130,9 @@
         debt: 0,
         count: 0,
         unit,
-        mode
+        mode,
+        contextTag: "",
+        contextNote: ""
       });
 
       nameInput.value = "";
